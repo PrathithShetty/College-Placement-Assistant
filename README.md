@@ -128,8 +128,9 @@ python scripts/record_demo.py
 | Working Streamlit app | `app.py` (this repository) |
 | Curated question/resource dataset | `data/knowledge_base/` (112 records) |
 | 20-paper literature survey | `docs/Literature_Survey.docx` (+ PDF) |
-| Project report | `docs/Project_Report.docx` (+ PDF) |
-| Final review presentation (29 slides) | `docs/Final_Review_Presentation.pdf` |
+| Project report | `docs/Team-5-Project-Report.docx` (+ PDF) |
+| IEEE-format paper | `docs/Team-5-IEEE-Report.pdf` (+ DOCX) |
+| Final review presentation (29 slides) | `docs/Team-5-Final-Review-Presentation.pdf` |
 | Demo | `docs/demo/placement_assistant_demo.webm`, `docs/demo/DEMO_SCRIPT.md`, screenshots in `docs/demo/screens/` |
 | Prompt comparison and retrieval results | `outputs/experiments/` (created by the scripts above) |
 
