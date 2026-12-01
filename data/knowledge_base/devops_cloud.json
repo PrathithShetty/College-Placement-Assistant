@@ -1,0 +1,162 @@
+{
+  "domain": "DevOps, Cloud & Version Control",
+  "records": [
+    {
+      "id": "DEVOPS-001",
+      "question": "What is the difference between a Docker container and a virtual machine?",
+      "topic": "Containers",
+      "skills": ["Docker", "Linux"],
+      "roles": ["devops_engineer", "backend_developer", "full_stack_developer", "ml_engineer"],
+      "difficulty": "easy",
+      "category": "technical",
+      "answer": "A virtual machine virtualises hardware: each VM runs a full guest operating system on a hypervisor, which gives strong isolation but uses more memory and boots slowly. A container virtualises at the operating-system level: containers share the host kernel and isolate processes using namespaces and cgroups, so they are lightweight, start in seconds and can be packed densely. Docker packages an application and its dependencies into an image built from a Dockerfile, so it runs the same way on a laptop, in CI and in production. Containers offer weaker isolation than VMs, and in the cloud they often run inside VMs.",
+      "key_points": [
+        "VMs virtualise hardware with a full guest OS on a hypervisor",
+        "Containers share the host kernel (namespaces, cgroups)",
+        "Containers are lightweight and start fast",
+        "Docker images built from a Dockerfile give consistent environments",
+        "Isolation trade-off; containers often run inside VMs"
+      ],
+      "resource": "Write a Dockerfile for one of your projects and run it locally with docker run.",
+      "source": "Docker Documentation - Get started",
+      "source_url": "https://docs.docker.com/get-started/"
+    },
+    {
+      "id": "DEVOPS-002",
+      "question": "What is CI/CD? Describe a typical pipeline.",
+      "topic": "CI/CD",
+      "skills": ["CI/CD", "GitHub Actions", "Jenkins", "Git"],
+      "roles": ["devops_engineer", "software_engineer", "backend_developer", "full_stack_developer"],
+      "difficulty": "easy",
+      "category": "technical",
+      "answer": "Continuous Integration means developers merge small changes into the main branch frequently, and every change automatically triggers a build and test run so integration problems are caught early. Continuous Delivery keeps the code always deployable, with releases to production triggered by a manual approval; Continuous Deployment automatically releases every change that passes the pipeline. A typical pipeline checks out the code, installs dependencies, runs linting and unit tests, builds an artifact or Docker image, runs integration tests, deploys to staging and then to production, using tools such as GitHub Actions, GitLab CI or Jenkins, with rollbacks and feature flags for safety.",
+      "key_points": [
+        "CI: frequent merges with automated build and tests",
+        "Continuous Delivery vs Continuous Deployment",
+        "Pipeline stages: lint, test, build, deploy",
+        "Staging before production",
+        "Rollbacks and feature flags"
+      ],
+      "resource": "Add a GitHub Actions workflow that runs your project's tests on every push.",
+      "source": "Humble & Farley, Continuous Delivery (2010)"
+    },
+    {
+      "id": "DEVOPS-003",
+      "question": "Explain the basic building blocks of Kubernetes.",
+      "topic": "Kubernetes",
+      "skills": ["Kubernetes", "Docker"],
+      "roles": ["devops_engineer", "backend_developer"],
+      "difficulty": "medium",
+      "category": "technical",
+      "answer": "Kubernetes orchestrates containers across a cluster of nodes. A Pod is the smallest deployable unit: one or more containers sharing network and storage. A Deployment declares the desired number of replicas and handles rolling updates and rollbacks through ReplicaSets. A Service gives a set of pods a stable virtual IP and DNS name and load-balances traffic to them, and an Ingress routes external HTTP traffic into services. ConfigMaps and Secrets hold configuration. Controllers continuously reconcile the actual state with the desired state, restarting failed pods and rescheduling them onto healthy nodes, and autoscalers adjust replicas based on load.",
+      "key_points": [
+        "Pods as the smallest unit",
+        "Deployments and ReplicaSets: replicas, rolling updates",
+        "Services and Ingress for networking",
+        "ConfigMaps and Secrets",
+        "Desired-state reconciliation, self-healing, autoscaling"
+      ],
+      "resource": "Deploy a container to a local cluster (kind or minikube) with a Deployment and a Service.",
+      "source": "Kubernetes Documentation - Overview",
+      "source_url": "https://kubernetes.io/docs/concepts/overview/"
+    },
+    {
+      "id": "DEVOPS-004",
+      "question": "What is the difference between git merge and git rebase? When should you avoid rebasing?",
+      "topic": "Version Control",
+      "skills": ["Git", "GitHub"],
+      "roles": ["devops_engineer", "software_engineer", "backend_developer", "full_stack_developer", "frontend_developer"],
+      "difficulty": "medium",
+      "category": "technical",
+      "answer": "Both integrate changes from one branch into another. git merge creates a merge commit that ties the two histories together and preserves exactly what happened, though the history can become cluttered. git rebase replays your commits on top of the target branch, producing a linear history that is easier to read, but it rewrites commit hashes. The golden rule is not to rebase commits that others have already pulled from a shared branch; rebase your local feature branch to tidy it up, and use merge or squash-merge when integrating into main. During a rebase, conflicts are resolved commit by commit.",
+      "key_points": [
+        "Merge creates a merge commit and preserves history",
+        "Rebase replays commits for a linear history",
+        "Rebase rewrites commit hashes",
+        "Never rebase shared/public branches",
+        "Conflict resolution differences"
+      ],
+      "resource": "Practise rebasing a feature branch onto main in a throwaway repository, including a conflict.",
+      "source": "Pro Git book - Git Branching: Rebasing",
+      "source_url": "https://git-scm.com/book/en/v2/Git-Branching-Rebasing"
+    },
+    {
+      "id": "DEVOPS-005",
+      "question": "A Linux server is responding slowly. How would you troubleshoot it?",
+      "topic": "Linux",
+      "skills": ["Linux", "Bash"],
+      "roles": ["devops_engineer", "backend_developer"],
+      "difficulty": "medium",
+      "category": "technical",
+      "answer": "Start with resource usage: uptime for load average, top or htop for CPU and memory per process, free -h for memory and swap, df -h and du for disk space, and iostat or vmstat for I/O wait. Check logs with journalctl or the files under /var/log, and network connections with ss or netstat. Identify the offending process and its cause, such as runaway CPU, a memory leak causing swapping, a full disk or slow I/O, then fix it and add monitoring and alerts so the problem is caught earlier next time.",
+      "key_points": [
+        "Check load, CPU and memory (uptime, top/htop, free)",
+        "Check disk space and I/O (df, du, iostat/vmstat)",
+        "Read logs (journalctl, /var/log)",
+        "Check network connections (ss/netstat)",
+        "Find root cause, fix, add monitoring"
+      ],
+      "resource": "Practise each command on a Linux VM and explain the key fields in its output.",
+      "source": "Gregg, Systems Performance, 2nd ed. (USE method)"
+    },
+    {
+      "id": "DEVOPS-006",
+      "question": "What is the difference between monitoring and observability? What would you monitor for a web service?",
+      "topic": "Monitoring",
+      "skills": ["Linux", "AWS"],
+      "roles": ["devops_engineer", "backend_developer"],
+      "difficulty": "medium",
+      "category": "technical",
+      "answer": "Monitoring tracks known metrics and alerts when they cross thresholds; observability is the ability to understand new, unknown problems from a system's outputs, built on three signals: metrics (numbers over time), logs (discrete events) and traces (a request's path across services). For a web service, track the four golden signals - latency, traffic, errors and saturation - plus resource usage, and define service-level objectives with alerts based on user impact rather than on every spike. Common tools are Prometheus and Grafana for metrics, the ELK stack or Loki for logs and OpenTelemetry for traces.",
+      "key_points": [
+        "Monitoring = known metrics and alerts; observability = explaining unknowns",
+        "Metrics, logs and traces",
+        "Four golden signals: latency, traffic, errors, saturation",
+        "SLOs and user-impact alerting",
+        "Tools: Prometheus/Grafana, ELK/Loki, OpenTelemetry"
+      ],
+      "resource": "Add a /health endpoint and request-latency metrics to one of your services.",
+      "source": "Google SRE Book - Monitoring Distributed Systems",
+      "source_url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+    },
+    {
+      "id": "DEVOPS-007",
+      "question": "What is Infrastructure as Code, and what are its benefits?",
+      "topic": "Infrastructure as Code",
+      "skills": ["Terraform", "AWS"],
+      "roles": ["devops_engineer"],
+      "difficulty": "medium",
+      "category": "technical",
+      "answer": "Infrastructure as Code manages servers, networks and cloud resources through version-controlled definition files instead of manual console changes. Declarative tools such as Terraform or AWS CloudFormation describe the desired end state, and the tool computes a plan to reach it; configuration tools such as Ansible configure software on the machines. Benefits are repeatable and consistent environments, code review and history for infrastructure changes, easy recreation for disaster recovery and less configuration drift. Terraform tracks real resources in a state file, which should be stored remotely with locking and protected because it can contain secrets.",
+      "key_points": [
+        "Infrastructure defined in version-controlled files",
+        "Declarative tools (Terraform, CloudFormation) vs configuration tools (Ansible)",
+        "Plan and apply to reach the desired state",
+        "Benefits: repeatability, review, disaster recovery, less drift",
+        "State file management (remote backend, locking)"
+      ],
+      "resource": "Use Terraform to create and destroy a single storage bucket in a free-tier account.",
+      "source": "Morris, Infrastructure as Code, 2nd ed. (2020)"
+    },
+    {
+      "id": "DEVOPS-008",
+      "question": "Explain IaaS, PaaS and SaaS with examples. Where does serverless fit?",
+      "topic": "Cloud Fundamentals",
+      "skills": ["AWS", "Azure", "GCP"],
+      "roles": ["devops_engineer", "backend_developer", "full_stack_developer"],
+      "difficulty": "easy",
+      "category": "technical",
+      "answer": "IaaS provides raw infrastructure - virtual machines, storage and networks - and you manage the operating system and everything above it, as with AWS EC2 or Azure Virtual Machines. PaaS provides a managed platform where you deploy code while the provider runs the OS and runtime, as with Google App Engine or AWS Elastic Beanstalk. SaaS delivers complete applications over the internet, such as Gmail or Salesforce. Moving from IaaS to SaaS you get less control but less operational work. Serverless or functions-as-a-service, such as AWS Lambda, runs code on demand, scales automatically and bills per execution.",
+      "key_points": [
+        "IaaS: you manage OS upwards (EC2)",
+        "PaaS: deploy code, provider manages runtime (App Engine)",
+        "SaaS: complete applications (Gmail)",
+        "Control vs operational effort trade-off",
+        "Serverless/FaaS: on-demand functions, pay per execution"
+      ],
+      "resource": "Deploy the same small app once on a VM and once on a PaaS, and compare the effort.",
+      "source": "NIST SP 800-145 - The NIST Definition of Cloud Computing",
+      "source_url": "https://csrc.nist.gov/pubs/sp/800/145/final"
+    }
+  ]
+}

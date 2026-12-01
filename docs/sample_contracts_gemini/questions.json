@@ -1,0 +1,248 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "question": "In your 'Movie Recommendation Engine' project, you mentioned using caching. How did you implement this, and what specific challenges did you face when deciding what data to cache versus what to fetch from the database?",
+      "category": "project",
+      "topic": "Caching Strategy",
+      "difficulty": "medium",
+      "skills": [
+        "FastAPI",
+        "Python"
+      ],
+      "rationale": "Evaluates the candidate's practical experience with performance optimization in a backend service.",
+      "source_ids": [],
+      "expected_points": [
+        "Mention of specific caching tools or strategies (e.g., Redis, in-memory dicts).",
+        "Explanation of cache invalidation or TTL (Time-To-Live) logic.",
+        "Trade-off analysis between latency reduction and memory overhead.",
+        "Discussion on handling cache misses for cold-start recommendations."
+      ],
+      "origin": "llm"
+    },
+    {
+      "id": "q2",
+      "question": "Given your experience with Flask and FastAPI, can you explain what a Python decorator is and provide a practical example of how you might use one to implement authentication or logging in a REST API?",
+      "category": "technical",
+      "topic": "Python Decorators",
+      "difficulty": "medium",
+      "skills": [
+        "Python",
+        "Flask",
+        "FastAPI"
+      ],
+      "rationale": "Connects the student's web framework experience to core Python language features.",
+      "source_ids": [
+        "PY-003"
+      ],
+      "expected_points": [
+        "Definition of a decorator as a higher-order function that wraps another.",
+        "Explanation of the @decorator syntax.",
+        "Example showing a wrapper function that performs a check before calling the original function.",
+        "Mention of using functools.wraps to preserve function metadata."
+      ],
+      "origin": "llm"
+    },
+    {
+      "id": "q3",
+      "question": "In your internship, you worked with PostgreSQL to handle 2 million sales records. If you had to choose between a relational database like PostgreSQL and a NoSQL database for a new feature, what factors would influence your decision?",
+      "category": "technical",
+      "topic": "Database Design",
+      "difficulty": "medium",
+      "skills": [
+        "DBMS",
+        "SQL",
+        "PostgreSQL"
+      ],
+      "rationale": "Tests the student's ability to apply database theory to real-world architectural choices.",
+      "source_ids": [
+        "DB-007"
+      ],
+      "expected_points": [
+        "Comparison of ACID compliance in SQL vs. horizontal scalability in NoSQL.",
+        "Importance of data structure (structured vs. unstructured/semi-structured).",
+        "Discussion on query complexity and the need for complex joins.",
+        "Consideration of consistency requirements (CAP theorem)."
+      ],
+      "origin": "llm"
+    },
+    {
+      "id": "q4",
+      "question": "You have experience with both Node.js and Python. From an Operating Systems perspective, how does the concept of a thread differ from a process, and how does this impact the way you design concurrent backend services?",
+      "category": "technical",
+      "topic": "Processes and Threads",
+      "difficulty": "medium",
+      "skills": [
+        "Operating Systems",
+        "Node.js",
+        "Python"
+      ],
+      "rationale": "Bridges the gap between OS fundamentals and the student's backend development experience.",
+      "source_ids": [
+        "OS-001"
+      ],
+      "expected_points": [
+        "Process has isolated memory space; threads share memory within a process.",
+        "Context switching overhead is higher for processes than for threads.",
+        "Mention of the Global Interpreter Lock (GIL) in Python as a constraint.",
+        "Explanation of how Node.js uses an event loop to handle concurrency."
+      ],
+      "origin": "llm"
+    },
+    {
+      "id": "q5",
+      "question": "If you were asked to design a URL shortener service, how would you handle the generation of unique short codes and ensure that the system can handle a high volume of read requests?",
+      "category": "technical",
+      "topic": "System Design",
+      "difficulty": "hard",
+      "skills": [
+        "System Design",
+        "DBMS"
+      ],
+      "rationale": "Assesses the student's ability to think about system-level architecture and scalability.",
+      "source_ids": [
+        "SD-001"
+      ],
+      "expected_points": [
+        "Use of a hashing algorithm or Base62 encoding of a unique ID.",
+        "Strategy for collision handling if using hashing.",
+        "Implementation of a caching layer (e.g., Redis) for frequent redirects.",
+        "Database indexing strategy for fast lookup by short code."
+      ],
+      "origin": "llm"
+    },
+    {
+      "id": "q6",
+      "question": "Tell me about a time when you encountered a significant technical failure or a bug in a project. How did you identify the root cause, and what steps did you take to prevent it from happening again?",
+      "category": "behavioral",
+      "topic": "Failure and Learning",
+      "difficulty": "medium",
+      "skills": [],
+      "rationale": "Assesses maturity, problem-solving approach, and the ability to learn from mistakes.",
+      "source_ids": [
+        "BEH-002"
+      ],
+      "expected_points": [
+        "Clear description of the specific technical challenge or bug.",
+        "Logical approach to debugging (e.g., logs, isolation, reproduction).",
+        "Taking personal ownership of the resolution process.",
+        "Concrete improvement (e.g., adding unit tests or better monitoring) to prevent recurrence."
+      ],
+      "origin": "llm"
+    }
+  ],
+  "retrieved_context": [
+    {
+      "id": "DSA-006",
+      "score": 1.2027,
+      "rank": 1,
+      "method": "hybrid",
+      "query": "Data structures",
+      "question": "What is a binary search tree? What are the complexities of its operations, and why do we need balanced trees?"
+    },
+    {
+      "id": "DSA-009",
+      "score": 1.2399,
+      "rank": 2,
+      "method": "hybrid",
+      "query": "Algorithms",
+      "question": "How does Dijkstra's algorithm work, and when does it fail?"
+    },
+    {
+      "id": "PY-003",
+      "score": 1.2302,
+      "rank": 3,
+      "method": "hybrid",
+      "query": "Python, OpenCV, Flask, MySQL, Pandas",
+      "question": "What are decorators in Python? Give an example of where you would use one."
+    },
+    {
+      "id": "OOP-001",
+      "score": 1.2399,
+      "rank": 4,
+      "method": "hybrid",
+      "query": "OOP",
+      "question": "Explain the four pillars of object-oriented programming with examples."
+    },
+    {
+      "id": "PY-004",
+      "score": 1.2302,
+      "rank": 5,
+      "method": "hybrid",
+      "query": "Python",
+      "question": "What are generators in Python and why are they memory-efficient?"
+    },
+    {
+      "id": "DB-007",
+      "score": 1.25,
+      "rank": 6,
+      "method": "hybrid",
+      "query": "DBMS and SQL",
+      "question": "SQL vs NoSQL databases: what are the differences and how do you choose?"
+    },
+    {
+      "id": "OS-001",
+      "score": 1.2201,
+      "rank": 7,
+      "method": "hybrid",
+      "query": "Operating systems",
+      "question": "What is the difference between a process and a thread?"
+    },
+    {
+      "id": "JAVA-001",
+      "score": 1.25,
+      "rank": 8,
+      "method": "hybrid",
+      "query": "Java",
+      "question": "What is the difference between the JDK, JRE and JVM?"
+    },
+    {
+      "id": "CN-004",
+      "score": 1.2399,
+      "rank": 9,
+      "method": "hybrid",
+      "query": "Computer networks",
+      "question": "Explain the layers of the OSI model and how they map to the TCP/IP model."
+    },
+    {
+      "id": "SD-001",
+      "score": 1.25,
+      "rank": 10,
+      "method": "hybrid",
+      "query": "Basic system design",
+      "question": "How would you design a URL shortener like a link-shortening service?"
+    },
+    {
+      "id": "BEH-002",
+      "score": 1.0986,
+      "rank": 1,
+      "method": "hybrid",
+      "query": "teamwork conflict challenge failure deadline leadership initiative learning problem solving",
+      "question": "Describe a time you failed or made a mistake. What did you learn?"
+    },
+    {
+      "id": "BEH-004",
+      "score": 1.0904,
+      "rank": 2,
+      "method": "hybrid",
+      "query": "teamwork conflict challenge failure deadline leadership initiative learning problem solving",
+      "question": "Give an example of a time you took initiative or showed leadership."
+    },
+    {
+      "id": "HR-003",
+      "score": 1.125,
+      "rank": 1,
+      "method": "hybrid",
+      "query": "tell me about yourself why should we hire you strengths weaknesses motivation company",
+      "question": "What are your strengths and weaknesses?"
+    },
+    {
+      "id": "HR-002",
+      "score": 1.0981,
+      "rank": 2,
+      "method": "hybrid",
+      "query": "tell me about yourself why should we hire you strengths weaknesses motivation company",
+      "question": "Why should we hire you?"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  // Run and Debug panel (Ctrl+Shift+D): pick a configuration and press F5.
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run the app (Streamlit)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "streamlit",
+      "args": ["run", "app.py"],
+      "cwd": "${workspaceFolder}",
+      "justMyCode": true
+    },
+    {
+      "name": "Run all tests",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pytest",
+      "cwd": "${workspaceFolder}",
+      "justMyCode": true
+    },
+    {
+      "name": "Save Gemini API key",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/scripts/set_gemini_key.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    }
+  ]
+}

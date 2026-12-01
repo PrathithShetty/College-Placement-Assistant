@@ -1,0 +1,9 @@
+[server]
+maxUploadSize = 8
+runOnSave = false
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+primaryColor = "#2f5bd3"

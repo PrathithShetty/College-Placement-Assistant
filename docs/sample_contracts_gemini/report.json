@@ -1,0 +1,259 @@
+{
+  "session_id": "20261116-211926-8add",
+  "generated_at": "2026-11-16T15:52:10+00:00",
+  "student_name": "Aarav Sharma",
+  "target_role": "Software Engineer",
+  "readiness_score": 68.8,
+  "readiness_band": "Good - polish the weaker areas",
+  "questions_total": 6,
+  "questions_answered": 6,
+  "questions_skipped": 0,
+  "criterion_averages": {
+    "correctness": 4.17,
+    "relevance": 3.17,
+    "clarity": 4.83,
+    "technical_depth": 2.67
+  },
+  "topic_performance": [
+    {
+      "topic": "Failure and Learning",
+      "average": 2.15,
+      "count": 1,
+      "category": "behavioral"
+    },
+    {
+      "topic": "System Design",
+      "average": 3.8,
+      "count": 1,
+      "category": "technical"
+    },
+    {
+      "topic": "Processes and Threads",
+      "average": 3.9,
+      "count": 1,
+      "category": "technical"
+    },
+    {
+      "topic": "Caching Strategy",
+      "average": 3.95,
+      "count": 1,
+      "category": "project"
+    },
+    {
+      "topic": "Python Decorators",
+      "average": 4.1,
+      "count": 1,
+      "category": "technical"
+    },
+    {
+      "topic": "Database Design",
+      "average": 4.6,
+      "count": 1,
+      "category": "technical"
+    }
+  ],
+  "question_results": [
+    {
+      "question_id": "q1",
+      "question": "In your 'Movie Recommendation Engine' project, you mentioned using caching. How did you implement this, and what specific challenges did you face when deciding what data to cache versus what to fetch from the database?",
+      "topic": "Caching Strategy",
+      "category": "project",
+      "skipped": false,
+      "overall": 3.95,
+      "percentage": 73.8
+    },
+    {
+      "question_id": "q2",
+      "question": "Given your experience with Flask and FastAPI, can you explain what a Python decorator is and provide a practical example of how you might use one to implement authentication or logging in a REST API?",
+      "topic": "Python Decorators",
+      "category": "technical",
+      "skipped": false,
+      "overall": 4.1,
+      "percentage": 77.5
+    },
+    {
+      "question_id": "q3",
+      "question": "In your internship, you worked with PostgreSQL to handle 2 million sales records. If you had to choose between a relational database like PostgreSQL and a NoSQL database for a new feature, what factors would influence your decision?",
+      "topic": "Database Design",
+      "category": "technical",
+      "skipped": false,
+      "overall": 4.6,
+      "percentage": 90.0
+    },
+    {
+      "question_id": "q4",
+      "question": "You have experience with both Node.js and Python. From an Operating Systems perspective, how does the concept of a thread differ from a process, and how does this impact the way you design concurrent backend services?",
+      "topic": "Processes and Threads",
+      "category": "technical",
+      "skipped": false,
+      "overall": 3.9,
+      "percentage": 72.5
+    },
+    {
+      "question_id": "q5",
+      "question": "If you were asked to design a URL shortener service, how would you handle the generation of unique short codes and ensure that the system can handle a high volume of read requests?",
+      "topic": "System Design",
+      "category": "technical",
+      "skipped": false,
+      "overall": 3.8,
+      "percentage": 70.0
+    },
+    {
+      "question_id": "q6",
+      "question": "Tell me about a time when you encountered a significant technical failure or a bug in a project. How did you identify the root cause, and what steps did you take to prevent it from happening again?",
+      "topic": "Failure and Learning",
+      "category": "behavioral",
+      "skipped": false,
+      "overall": 2.15,
+      "percentage": 28.7
+    }
+  ],
+  "strengths": [
+    "Strong answer on Database Design (4.6/5).",
+    "Strong answer on Python Decorators (4.1/5).",
+    "Consistently good clarity (4.83/5 average).",
+    "Consistently good correctness (4.17/5 average).",
+    "You covered key points such as: Discussion on handling cache misses for cold-start recommendations.",
+    "Your answer is well structured and easy to follow."
+  ],
+  "weaknesses": [
+    "Failure and Learning needs work (2.15/5).",
+    "Technical depth is below target (2.67/5 average)."
+  ],
+  "skill_coverage": {
+    "matched": [
+      "Data Structures",
+      "Algorithms",
+      "OOP",
+      "DBMS",
+      "Operating Systems",
+      "Computer Networks",
+      "SQL",
+      "Git"
+    ],
+    "missing": [],
+    "additional": [
+      "Python",
+      "Java",
+      "C++",
+      "JavaScript",
+      "Flask",
+      "FastAPI",
+      "React",
+      "Pandas",
+      "NumPy",
+      "scikit-learn",
+      "PyTorch",
+      "GitHub",
+      "Docker",
+      "Linux",
+      "MySQL",
+      "PostgreSQL",
+      "Postman",
+      "OpenCV",
+      "Node.js",
+      "JWT",
+      "PyTest",
+      "REST APIs",
+      "Unit Testing",
+      "Machine Learning",
+      "RAG"
+    ],
+    "coverage_pct": 100.0
+  },
+  "recommendations": [
+    {
+      "topic": "Failure and Learning",
+      "reason": "You scored 2.15/5 on Failure and Learning. Missing: Description of a specific technical failure or bug; Logical approach to debugging (logs, isolation, reproduction).",
+      "priority": "high",
+      "resources": [
+        {
+          "id": "BEH-006",
+          "title": "Describe a challenging technical problem you solved in a project. How did you approach it?",
+          "note": "Write a one-paragraph debugging story from your best project, including a number (time, speed, accuracy).",
+          "source": "STAR interview method (standard behavioral-interview guidance)",
+          "source_url": ""
+        },
+        {
+          "id": "BEH-005",
+          "title": "Tell me about a time you had to learn a new technology quickly.",
+          "note": "Prepare a story about the fastest you learned a tool, including what you built with it.",
+          "source": "STAR interview method (standard behavioral-interview guidance)",
+          "source_url": ""
+        }
+      ]
+    },
+    {
+      "topic": "Answer technical depth",
+      "reason": "Technical depth averaged 2.67/5. Structure answers as: direct answer -> how/why -> example -> trade-off.",
+      "priority": "medium",
+      "resources": []
+    }
+  ],
+  "practice_plan": [
+    {
+      "day": 1,
+      "focus": "Failure and Learning",
+      "tasks": [
+        "Revise Failure and Learning: Write a one-paragraph debugging story from your best project, including a number (time, speed, accuracy).",
+        "Practise answering: \"Describe a challenging technical problem you solved in a project. How did you approach it?\" in 4-6 sentences, then check it against the key points.",
+        "Practise answering: \"Tell me about a time you had to learn a new technology quickly.\" in 4-6 sentences, then check it against the key points.",
+        "Write down 3 things you would now add to your earlier answer on Failure and Learning."
+      ]
+    },
+    {
+      "day": 2,
+      "focus": "Data structures",
+      "tasks": [
+        "Review core concepts of Data structures for Software Engineer interviews.",
+        "Answer two Data structures questions from the Knowledge Base page aloud, timing yourself (3 minutes each)."
+      ]
+    },
+    {
+      "day": 3,
+      "focus": "Algorithms",
+      "tasks": [
+        "Review core concepts of Algorithms for Software Engineer interviews.",
+        "Answer two Algorithms questions from the Knowledge Base page aloud, timing yourself (3 minutes each)."
+      ]
+    },
+    {
+      "day": 4,
+      "focus": "OOP",
+      "tasks": [
+        "Review core concepts of OOP for Software Engineer interviews.",
+        "Answer two OOP questions from the Knowledge Base page aloud, timing yourself (3 minutes each)."
+      ]
+    },
+    {
+      "day": 5,
+      "focus": "DBMS and SQL",
+      "tasks": [
+        "Review core concepts of DBMS and SQL for Software Engineer interviews.",
+        "Answer two DBMS and SQL questions from the Knowledge Base page aloud, timing yourself (3 minutes each)."
+      ]
+    },
+    {
+      "day": 6,
+      "focus": "Projects & behavioral stories",
+      "tasks": [
+        "Prepare a 2-minute walkthrough of your strongest project: problem, your contribution, design choices, challenge, result.",
+        "Write 3 STAR stories (teamwork, a challenge/failure, leadership or initiative) with a measurable result each."
+      ]
+    },
+    {
+      "day": 7,
+      "focus": "Full mock interview",
+      "tasks": [
+        "Run a fresh mock interview in this assistant and compare your readiness score and weak topics with this report."
+      ]
+    }
+  ],
+  "next_steps": [
+    "Failure and Learning: Write a one-paragraph debugging story from your best project, including a number (time, speed, accuracy).",
+    "Answer technical depth: Technical depth averaged 2.67/5. Structure answers as: direct answer -> how/why -> example -> trade-off."
+  ],
+  "summary": "You answered 6 of 6 questions for the Software Engineer mock interview, with a practice readiness score of 69/100. Your strongest area was Database Design (4.6/5) and the area to focus on next is Failure and Learning (2.15/5). Use the recommendations and the 7-day plan below, then run another mock interview to track progress.",
+  "narrative_method": "heuristic",
+  "disclaimer": "Scores are AI-generated practice feedback to guide preparation. They are not a hiring decision or a prediction of placement outcomes, and they may contain mistakes. Spot-check important feedback with a mentor."
+}

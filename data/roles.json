@@ -1,0 +1,77 @@
+{
+  "version": "1.0",
+  "roles": [
+    {
+      "id": "software_engineer",
+      "name": "Software Engineer",
+      "aliases": ["sde", "software developer", "software development engineer", "programmer", "swe", "software engineer", "application developer", "graduate engineer trainee", "get"],
+      "description": "Entry-level software engineering roles with emphasis on DSA, OOP and CS fundamentals.",
+      "required_skills": ["Data Structures", "Algorithms", "OOP", "DBMS", "Operating Systems", "Computer Networks", "SQL", "Git"],
+      "nice_to_have": ["Java", "C++", "Python", "System Design", "Unit Testing", "REST APIs"],
+      "core_topics": ["Data structures", "Algorithms", "OOP", "DBMS and SQL", "Operating systems", "Computer networks", "Basic system design"]
+    },
+    {
+      "id": "frontend_developer",
+      "name": "Frontend Developer",
+      "aliases": ["front end developer", "frontend engineer", "ui developer", "react developer", "web developer", "front-end developer"],
+      "description": "Builds user interfaces for the web.",
+      "required_skills": ["HTML", "CSS", "JavaScript", "React", "Git", "REST APIs"],
+      "nice_to_have": ["TypeScript", "Redux", "Tailwind CSS", "Next.js", "Unit Testing", "Figma"],
+      "core_topics": ["JavaScript fundamentals", "DOM and browser", "React", "CSS layout", "Web performance", "HTTP and APIs"]
+    },
+    {
+      "id": "backend_developer",
+      "name": "Backend Developer",
+      "aliases": ["back end developer", "backend engineer", "api developer", "server side developer", "back-end developer", "java developer", "python developer"],
+      "description": "Builds server-side services, APIs and data storage.",
+      "required_skills": ["REST APIs", "SQL", "DBMS", "Python", "Java", "Git", "Operating Systems", "Computer Networks"],
+      "nice_to_have": ["Node.js", "Spring Boot", "Django", "FastAPI", "Docker", "Redis", "Microservices", "System Design"],
+      "core_topics": ["API design", "Databases and SQL", "Authentication", "Caching", "Concurrency", "Basic system design"]
+    },
+    {
+      "id": "full_stack_developer",
+      "name": "Full Stack Developer",
+      "aliases": ["full stack engineer", "fullstack developer", "mern developer", "mern stack developer", "full-stack developer"],
+      "description": "Works across frontend, backend and databases.",
+      "required_skills": ["HTML", "CSS", "JavaScript", "React", "Node.js", "REST APIs", "SQL", "Git"],
+      "nice_to_have": ["MongoDB", "Express.js", "TypeScript", "Docker", "AWS", "Redis"],
+      "core_topics": ["JavaScript fundamentals", "React", "API design", "Databases and SQL", "Authentication", "Deployment"]
+    },
+    {
+      "id": "data_analyst",
+      "name": "Data Analyst",
+      "aliases": ["business analyst", "analytics", "bi analyst", "business intelligence analyst", "data analytics", "mis analyst"],
+      "description": "Turns data into insights using SQL, spreadsheets, statistics and dashboards.",
+      "required_skills": ["SQL", "Excel", "Statistics", "Data Analysis", "Data Visualization", "Python", "Pandas"],
+      "nice_to_have": ["Power BI", "Tableau", "NumPy", "Matplotlib", "Seaborn"],
+      "core_topics": ["SQL", "Statistics", "Data cleaning", "Exploratory analysis", "Dashboards and visualisation", "A/B testing"]
+    },
+    {
+      "id": "data_scientist",
+      "name": "Data Scientist",
+      "aliases": ["data science", "ds", "data scientist intern", "applied scientist"],
+      "description": "Builds statistical and machine-learning models to answer business questions.",
+      "required_skills": ["Python", "Statistics", "Machine Learning", "SQL", "Pandas", "NumPy", "scikit-learn", "Data Visualization"],
+      "nice_to_have": ["Deep Learning", "NLP", "TensorFlow", "PyTorch", "Apache Spark"],
+      "core_topics": ["Statistics and probability", "Machine learning", "Model evaluation", "Feature engineering", "SQL", "Experimentation"]
+    },
+    {
+      "id": "ml_engineer",
+      "name": "Machine Learning Engineer",
+      "aliases": ["ml engineer", "ai engineer", "machine learning engineer", "deep learning engineer", "ai ml engineer", "genai engineer", "nlp engineer"],
+      "description": "Builds, trains and deploys machine-learning and GenAI systems.",
+      "required_skills": ["Python", "Machine Learning", "Deep Learning", "PyTorch", "TensorFlow", "NumPy", "Data Structures", "Git"],
+      "nice_to_have": ["NLP", "Computer Vision", "LLMs", "RAG", "Docker", "AWS", "MLOps"],
+      "core_topics": ["Machine learning", "Deep learning", "Model evaluation", "NLP and transformers", "ML deployment", "Python"]
+    },
+    {
+      "id": "devops_engineer",
+      "name": "DevOps / Cloud Engineer",
+      "aliases": ["devops", "cloud engineer", "site reliability engineer", "sre", "platform engineer", "devops engineer", "cloud"],
+      "description": "Automates build, deployment and operations of software on cloud infrastructure.",
+      "required_skills": ["Linux", "Git", "Docker", "Kubernetes", "CI/CD", "AWS", "Bash", "Computer Networks"],
+      "nice_to_have": ["Terraform", "Jenkins", "GitHub Actions", "Azure", "GCP", "Python", "Nginx"],
+      "core_topics": ["Linux", "Containers", "CI/CD", "Cloud basics", "Networking", "Monitoring"]
+    }
+  ]
+}

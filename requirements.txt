@@ -1,0 +1,25 @@
+# Install with:  setup.bat   (Windows)   or   pip install -r requirements.txt
+# Upper bounds keep a future major release from breaking the project.
+# requirements-lock.txt lists the exact versions the 85 tests last passed with.
+
+# Core app
+streamlit>=1.40,<2
+pymupdf>=1.24,<3
+google-genai>=1.0,<4
+pydantic>=2.6,<3
+numpy>=1.26,<3
+pandas>=2.0,<4
+scikit-learn>=1.3,<2
+python-dotenv>=1.0,<2
+
+# Optional: exact vector index (falls back to NumPy if missing)
+faiss-cpu>=1.8,<2
+
+# Tests
+pytest>=8.0,<10
+
+# Optional: recording the demo video (python scripts/record_demo.py)
+# playwright>=1.45
+
+# Optional local semantic embeddings (EMBEDDING_BACKEND=sbert); large download (PyTorch)
+# sentence-transformers>=3.0

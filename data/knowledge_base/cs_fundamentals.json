@@ -1,0 +1,507 @@
+{
+  "domain": "CS Fundamentals: OOP, DBMS & SQL, Operating Systems, Computer Networks",
+  "records": [
+    {
+      "id": "OOP-001",
+      "question": "Explain the four pillars of object-oriented programming with examples.",
+      "topic": "OOP Principles",
+      "skills": ["OOP", "Java", "Python"],
+      "roles": ["software_engineer", "backend_developer", "full_stack_developer", "frontend_developer", "ml_engineer"],
+      "difficulty": "easy",
+      "category": "technical",
+      "answer": "Encapsulation bundles data with the methods that operate on it and hides internal state behind a public interface, for example private fields with getters and setters. Abstraction exposes only essential behaviour and hides implementation details, through abstract classes and interfaces. Inheritance lets a class reuse and extend another class's behaviour, modelling an is-a relationship such as Car extends Vehicle. Polymorphism lets one interface have many implementations, so the same method call behaves differently depending on the object's actual type, for example shape.area() for circles and rectangles.",
+      "key_points": [
+        "Encapsulation: bundle data and methods, hide internal state",
+        "Abstraction: expose essentials, hide implementation",
+        "Inheritance: reuse and extend a parent class (is-a)",
+        "Polymorphism: one interface, many implementations",
+        "A concrete example for each pillar"
+      ],
+      "resource": "Model a small library or parking-lot system and point out where each pillar appears.",
+      "source": "Gamma et al., Design Patterns (1994), Ch. 1"
+    },
+    {
+      "id": "OOP-002",
+      "question": "What is the difference between method overloading and method overriding?",
+      "topic": "Polymorphism",
+      "skills": ["OOP", "Java"],
+      "roles": ["software_engineer", "backend_developer"],
+      "difficulty": "easy",
+      "category": "technical",
+      "answer": "Overloading means several methods in the same class share a name but have different parameter lists; the compiler chooses which one to call, so it is compile-time (static) polymorphism. Overriding means a subclass provides its own implementation of a method with the same signature as in its parent; which version runs is decided at runtime from the object's actual type (dynamic dispatch), so it is runtime polymorphism. Overriding requires inheritance. In Java the @Override annotation catches mistakes, and static, final and private methods cannot be overridden.",
+      "key_points": [
+        "Overloading: same name, different parameters, same class",
+        "Overloading is resolved at compile time",
+        "Overriding: subclass redefines a parent method with the same signature",
+        "Overriding is resolved at runtime (dynamic dispatch)",
+        "static/final/private methods cannot be overridden"
+      ],
+      "resource": "Write a small Java example showing both and predict the output before running it.",
+      "source": "Oracle, The Java Tutorials - Inheritance",
+      "source_url": "https://docs.oracle.com/javase/tutorial/java/IandI/override.html"
+    },
+    {
+      "id": "OOP-003",
+      "question": "What is the difference between an abstract class and an interface? When would you use each?",
+      "topic": "OOP Principles",
+      "skills": ["OOP", "Java"],
+      "roles": ["software_engineer", "backend_developer"],
+      "difficulty": "medium",
+      "category": "technical",
+      "answer": "An abstract class can have fields, constructors and both abstract and concrete methods, and a class can extend only one abstract class. An interface defines a contract; since Java 8 it can contain default and static methods but no instance state, and a class can implement many interfaces. Use an abstract class to share code and state among closely related classes (an is-a relationship) and an interface to describe a capability that unrelated classes can provide (a can-do relationship), such as Comparable or Runnable.",
+      "key_points": [
+        "Abstract classes can hold state, constructors and concrete methods",
+        "Single inheritance for classes; multiple interfaces can be implemented",
+        "Interfaces define a contract; default/static methods since Java 8",
+        "Abstract class for related classes sharing code",
+        "Interface for a capability shared by unrelated classes"
+      ],
+      "resource": "Refactor a small class hierarchy to use an interface where it removes duplication.",
+      "source": "Oracle, The Java Tutorials - Abstract Methods and Classes",
+      "source_url": "https://docs.oracle.com/javase/tutorial/java/IandI/abstract.html"
+    },
+    {
+      "id": "OOP-004",
+      "question": "What are the SOLID principles? Explain each briefly.",
+      "topic": "Design Principles",
+      "skills": ["OOP", "System Design"],
+      "roles": ["software_engineer", "backend_developer", "full_stack_developer"],
+      "difficulty": "hard",
+      "category": "technical",
+      "answer": "S - Single Responsibility: a class should have one reason to change. O - Open/Closed: modules should be open for extension but closed for modification, so new behaviour is added with new code rather than edits. L - Liskov Substitution: a subclass must be usable anywhere its parent is expected without breaking correctness. I - Interface Segregation: prefer several small, specific interfaces over one large one. D - Dependency Inversion: high-level modules should depend on abstractions, not concrete classes, often achieved with dependency injection. Together they make code easier to test and change.",
+      "key_points": [
+        "Single Responsibility: one reason to change",
+        "Open/Closed: extend without modifying",
+        "Liskov Substitution: subtypes must be substitutable",
+        "Interface Segregation: small, focused interfaces",
+        "Dependency Inversion: depend on abstractions"
+      ],
+      "resource": "Pick one class from your own project and identify which SOLID principle it violates and how to fix it.",
+      "source": "Robert C. Martin, Clean Architecture (2017), Part III"
+    },
+    {
+      "id": "OOP-005",
+      "question": "Composition versus inheritance: what is the difference and which should you prefer?",
+      "topic": "Design Principles",
+      "skills": ["OOP"],
+      "roles": ["software_engineer", "backend_developer", "frontend_developer", "full_stack_developer"],
+      "difficulty": "medium",
+      "category": "technical",
+      "answer": "Inheritance models an is-a relationship and reuses a parent's implementation, but it couples classes tightly: changes in the base class ripple to every subclass and deep hierarchies become rigid. Composition models a has-a relationship: a class holds references to other objects and delegates work to them, so behaviour can be swapped at runtime and classes stay loosely coupled and easier to test. The common guidance is to favour composition over inheritance, using inheritance only for genuine subtype relationships that satisfy the Liskov substitution principle.",
+      "key_points": [
+        "Inheritance = is-a, composition = has-a",
+        "Inheritance creates tight coupling to the base class",
+        "Composition delegates to contained objects; behaviour is swappable",
+        "Favour composition over inheritance",
+        "Use inheritance only for true subtypes (Liskov)"
+      ],
+      "resource": "Rewrite an inheritance-based example (e.g. Duck types) with composition and compare flexibility.",
+      "source": "Gamma et al., Design Patterns (1994), Ch. 1"
+    },
+    {
+      "id": "DB-001",
+      "question": "What is normalization? Explain 1NF, 2NF, 3NF and BCNF.",
+      "topic": "Database Design",
+      "skills": ["DBMS", "SQL"],
+      "roles": ["software_engineer", "backend_developer", "full_stack_developer", "data_analyst"],
+      "difficulty": "medium",
+      "category": "technical",
+      "answer": "Normalization organises tables to reduce redundancy and avoid insert, update and delete anomalies. 1NF: every column holds atomic values and there are no repeating groups. 2NF: the table is in 1NF and every non-key attribute depends on the whole primary key, with no partial dependency on part of a composite key. 3NF: the table is in 2NF and has no transitive dependencies, so non-key attributes depend only on the key. BCNF: for every functional dependency X -> Y, X is a superkey. Denormalization is sometimes applied deliberately to speed up reads.",
+      "key_points": [
+        "Goal: reduce redundancy and anomalies",
+        "1NF: atomic values, no repeating groups",
+        "2NF: no partial dependency on a composite key",
+        "3NF: no transitive dependency",
+        "BCNF: every determinant is a superkey"
+      ],
+      "resource": "Normalise a sample 'student-course-instructor' table to 3NF step by step.",
+      "source": "Silberschatz, Korth & Sudarshan, Database System Concepts, Ch. 7"
+    },
+    {
+      "id": "DB-002",
+      "question": "What are ACID properties in a database transaction?",
+      "topic": "Transactions",
+      "skills": ["DBMS", "SQL"],
+      "roles": ["software_engineer", "backend_developer", "full_stack_developer"],
+      "difficulty": "easy",
+      "category": "technical",
+      "answer": "Atomicity: a transaction is all-or-nothing; if any step fails, all its changes are rolled back. Consistency: a transaction takes the database from one valid state to another, respecting constraints. Isolation: concurrent transactions do not see each other's intermediate states, as if they ran in some serial order, depending on the isolation level. Durability: once committed, changes survive crashes, typically through write-ahead logging. Example: a bank transfer that debits one account and credits another must be atomic so money is never lost or created.",
+      "key_points": [
+        "Atomicity: all-or-nothing with rollback",
+        "Consistency: constraints hold before and after",
+        "Isolation: concurrent transactions do not interfere",
+        "Durability: committed data survives crashes (logging)",
+        "Concrete example such as a bank transfer"
+      ],
+      "resource": "Write a transfer transaction in SQL with BEGIN/COMMIT/ROLLBACK and explain each ACID property in it.",
+      "source": "Silberschatz, Korth & Sudarshan, Database System Concepts, Ch. 17"
+    },
+    {
+      "id": "DB-003",
+      "question": "What is a database index? How does it speed up queries and what are its costs?",
+      "topic": "Indexing",
+      "skills": ["DBMS", "SQL", "PostgreSQL", "MySQL"],
+      "roles": ["software_engineer", "backend_developer", "full_stack_developer", "data_analyst"],
+      "difficulty": "medium",
+      "category": "technical",
+      "answer": "An index is an auxiliary data structure, usually a B-tree or B+ tree, that lets the database locate rows matching a condition without scanning the whole table, turning an O(n) scan into roughly O(log n) lookups. Indexes speed up WHERE filters, JOINs and ORDER BY on the indexed columns. Their costs are extra storage and slower INSERT, UPDATE and DELETE operations, because every index must be maintained. Composite indexes follow the leftmost-prefix rule, and a clustered index defines the physical order of rows. Index columns that are frequently filtered and highly selective.",
+      "key_points": [
+        "Auxiliary structure, typically a B-tree/B+ tree",
+        "Avoids full table scans: roughly O(log n) lookup",
+        "Helps WHERE, JOIN and ORDER BY",
+        "Costs storage and slows writes",
+        "Composite indexes and the leftmost-prefix rule"
+      ],
+      "resource": "Use EXPLAIN on a query before and after adding an index and compare the plans.",
+      "source": "PostgreSQL Documentation - Indexes",
+      "source_url": "https://www.postgresql.org/docs/current/indexes.html"
+    },
+    {
+      "id": "DB-004",
+      "question": "Explain the different types of SQL joins with examples.",
+      "topic": "SQL Joins",
+      "skills": ["SQL"],
+      "roles": ["software_engineer", "backend_developer", "full_stack_developer", "data_analyst", "data_scientist"],
+      "difficulty": "easy",
+      "category": "technical",
+      "answer": "INNER JOIN returns only rows with matching keys in both tables. LEFT (OUTER) JOIN returns all rows from the left table plus matching rows from the right, with NULLs where there is no match; RIGHT JOIN is the mirror image. FULL OUTER JOIN returns all rows from both tables. CROSS JOIN returns the Cartesian product. A self join joins a table to itself, for example employees to their managers. A common pattern to find unmatched rows is LEFT JOIN ... WHERE right_table.key IS NULL, such as customers with no orders.",
+      "key_points": [
+        "INNER JOIN: only matching rows",
+        "LEFT/RIGHT JOIN: all rows from one side, NULLs for no match",
+        "FULL OUTER JOIN: all rows from both sides",
+        "CROSS JOIN and self join",
+        "LEFT JOIN + IS NULL finds unmatched rows"
+      ],
+      "resource": "Practise join questions on a customers/orders schema, including 'customers with no orders'.",
+      "source": "PostgreSQL Documentation - Joins Between Tables",
+      "source_url": "https://www.postgresql.org/docs/current/tutorial-join.html"
+    },
+    {
+      "id": "DB-005",
+      "question": "Write a SQL query to find the second highest salary from an Employees table. How would you generalise it to the Nth highest?",
+      "topic": "SQL Queries",
+      "skills": ["SQL"],
+      "roles": ["software_engineer", "backend_developer", "data_analyst", "data_scientist"],
+      "difficulty": "medium",
+      "category": "technical",
+      "answer": "One approach is SELECT MAX(salary) FROM employees WHERE salary < (SELECT MAX(salary) FROM employees). For the Nth highest, use a window function: SELECT DISTINCT salary FROM (SELECT salary, DENSE_RANK() OVER (ORDER BY salary DESC) AS rnk FROM employees) t WHERE rnk = N. DENSE_RANK handles ties so duplicate salaries share a rank. Another option is selecting DISTINCT salaries ordered descending with LIMIT 1 OFFSET N-1. Handle the case where no such salary exists by returning NULL.",
+      "key_points": [
+        "Subquery with MAX(salary) WHERE salary < MAX",
+        "DENSE_RANK() window function for the Nth highest",
+        "Handle duplicate salaries (ties)",
+        "LIMIT/OFFSET on DISTINCT values as an alternative",
+        "Return NULL when it does not exist"
+      ],
+      "resource": "Solve 'Nth highest salary', 'department top 3 salaries' and 'duplicate emails' style SQL problems.",
+      "source": "PostgreSQL Documentation - Window Functions",
+      "source_url": "https://www.postgresql.org/docs/current/tutorial-window.html"
+    },
+    {
+      "id": "DB-006",
+      "question": "What is the difference between WHERE and HAVING? How does GROUP BY work?",
+      "topic": "SQL Aggregation",
+      "skills": ["SQL"],
+      "roles": ["software_engineer", "backend_developer", "data_analyst", "data_scientist"],
+      "difficulty": "easy",
+      "category": "technical",
+      "answer": "WHERE filters individual rows before grouping and cannot use aggregate functions. GROUP BY groups the remaining rows by one or more columns so that aggregates such as COUNT, SUM and AVG are computed per group. HAVING filters groups after aggregation and can use aggregates, for example SELECT dept, COUNT(*) FROM employees WHERE active = 1 GROUP BY dept HAVING COUNT(*) > 5. The logical order of evaluation is FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY.",
+      "key_points": [
+        "WHERE filters rows before grouping",
+        "GROUP BY forms groups for aggregate functions",
+        "HAVING filters groups after aggregation",
+        "HAVING can use aggregates; WHERE cannot",
+        "Logical order: FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY"
+      ],
+      "resource": "Write five GROUP BY queries on a sales table, including one that needs HAVING.",
+      "source": "PostgreSQL Documentation - Aggregate Functions",
+      "source_url": "https://www.postgresql.org/docs/current/tutorial-agg.html"
+    },
+    {
+      "id": "DB-007",
+      "question": "SQL vs NoSQL databases: what are the differences and how do you choose?",
+      "topic": "Database Design",
+      "skills": ["DBMS", "SQL", "MongoDB"],
+      "roles": ["software_engineer", "backend_developer", "full_stack_developer"],
+      "difficulty": "medium",
+      "category": "technical",
+      "answer": "Relational (SQL) databases store data in tables with a fixed schema, support joins and strong ACID transactions, and fit structured, related data such as orders and payments. NoSQL databases (document, key-value, wide-column and graph stores) offer flexible schemas and are often designed to scale horizontally, sometimes trading strict consistency for availability; they suit very large or semi-structured data, caching and specific access patterns. The choice depends on the shape of the data, query patterns, consistency requirements and expected scale; many systems use both.",
+      "key_points": [
+        "SQL: fixed schema, tables, joins, ACID transactions",
+        "NoSQL types: document, key-value, wide-column, graph",
+        "NoSQL: flexible schema, horizontal scaling",
+        "Consistency vs availability trade-offs",
+        "Choose by data shape, queries, consistency and scale"
+      ],
+      "resource": "Model the same 'blog with comments' data in PostgreSQL and MongoDB and compare the queries.",
+      "source": "Kleppmann, Designing Data-Intensive Applications, Ch. 2"
+    },
+    {
+      "id": "DB-008",
+      "question": "Explain transaction isolation levels and the anomalies each one prevents.",
+      "topic": "Transactions",
+      "skills": ["DBMS", "SQL"],
+      "roles": ["backend_developer", "software_engineer"],
+      "difficulty": "hard",
+      "category": "technical",
+      "answer": "Isolation levels trade consistency for concurrency. Read Uncommitted allows dirty reads. Read Committed prevents dirty reads but allows non-repeatable reads. Repeatable Read prevents non-repeatable reads, though in the SQL standard phantom reads may still occur. Serializable prevents all three anomalies, so transactions behave as if executed one after another. Databases implement isolation with locks or multi-version concurrency control (MVCC). PostgreSQL's default level is Read Committed, while MySQL InnoDB defaults to Repeatable Read.",
+      "key_points": [
+        "Anomalies: dirty read, non-repeatable read, phantom read",
+        "Read Uncommitted < Read Committed < Repeatable Read < Serializable",
+        "Higher isolation means less concurrency",
+        "Implemented with locking or MVCC",
+        "Defaults differ by database"
+      ],
+      "resource": "Open two SQL sessions and reproduce a non-repeatable read under Read Committed.",
+      "source": "PostgreSQL Documentation - Transaction Isolation",
+      "source_url": "https://www.postgresql.org/docs/current/transaction-iso.html"
+    },
+    {
+      "id": "DB-009",
+      "question": "What is the difference between a primary key, a unique key and a foreign key?",
+      "topic": "Database Design",
+      "skills": ["DBMS", "SQL"],
+      "roles": ["software_engineer", "backend_developer", "full_stack_developer", "data_analyst"],
+      "difficulty": "easy",
+      "category": "technical",
+      "answer": "A primary key uniquely identifies each row; it cannot be NULL and a table has only one primary key, which may be composite. A unique key also enforces uniqueness, but a table can have several unique keys and in most databases they may contain NULLs. A foreign key is a column that references the primary or unique key of another table and enforces referential integrity, for example preventing an order for a customer id that does not exist; ON DELETE rules such as CASCADE or RESTRICT define what happens when the parent row is deleted.",
+      "key_points": [
+        "Primary key: unique, not NULL, one per table",
+        "Unique key: unique, several allowed, NULLs usually allowed",
+        "Foreign key references another table's key",
+        "Foreign keys enforce referential integrity",
+        "ON DELETE CASCADE/RESTRICT behaviour"
+      ],
+      "resource": "Design a students-courses-enrollments schema with all three kinds of keys.",
+      "source": "Silberschatz, Korth & Sudarshan, Database System Concepts, Ch. 2-4"
+    },
+    {
+      "id": "OS-001",
+      "question": "What is the difference between a process and a thread?",
+      "topic": "Processes and Threads",
+      "skills": ["Operating Systems"],
+      "roles": ["software_engineer", "backend_developer", "devops_engineer", "full_stack_developer"],
+      "difficulty": "easy",
+      "category": "technical",
+      "answer": "A process is an independent program in execution with its own address space, file handles and resources; processes are isolated from each other and communicate through inter-process communication such as pipes, sockets or shared memory. A thread is a unit of execution inside a process; threads of the same process share code, heap and open files, but each has its own stack and registers. Creating and switching between threads is cheaper than between processes, but shared memory means threads need synchronisation to avoid race conditions.",
+      "key_points": [
+        "Process: own address space and resources, isolated",
+        "Thread: execution unit inside a process",
+        "Threads share code/heap/files, have their own stack and registers",
+        "Thread creation and context switching are cheaper",
+        "Shared memory requires synchronisation; processes use IPC"
+      ],
+      "resource": "Explain how a web browser or web server uses processes and threads.",
+      "source": "Silberschatz, Galvin & Gagne, Operating System Concepts, Ch. 3-4"
+    },
+    {
+      "id": "OS-002",
+      "question": "What is a deadlock? What conditions cause it and how can it be prevented?",
+      "topic": "Deadlocks",
+      "skills": ["Operating Systems"],
+      "roles": ["software_engineer", "backend_developer"],
+      "difficulty": "medium",
+      "category": "technical",
+      "answer": "A deadlock occurs when a set of processes each wait for a resource held by another process in the set, so none can proceed. Four conditions must hold simultaneously (the Coffman conditions): mutual exclusion, hold and wait, no preemption and circular wait. Strategies are prevention (break one condition, for example acquire locks in a fixed global order to avoid circular wait), avoidance (the Banker's algorithm only grants requests that keep the system in a safe state), detection and recovery (find cycles in a wait-for graph, then abort or preempt), or ignoring the problem. Lock timeouts are a common practical mitigation.",
+      "key_points": [
+        "Processes wait on each other's resources forever",
+        "Four Coffman conditions: mutual exclusion, hold and wait, no preemption, circular wait",
+        "Prevention: break a condition, e.g. global lock ordering",
+        "Avoidance: Banker's algorithm and safe states",
+        "Detection and recovery with a wait-for graph"
+      ],
+      "resource": "Write a two-thread program that deadlocks, then fix it with consistent lock ordering.",
+      "source": "Silberschatz, Galvin & Gagne, Operating System Concepts, Ch. 8"
+    },
+    {
+      "id": "OS-003",
+      "question": "What is the difference between a mutex and a semaphore?",
+      "topic": "Synchronization",
+      "skills": ["Operating Systems"],
+      "roles": ["software_engineer", "backend_developer"],
+      "difficulty": "medium",
+      "category": "technical",
+      "answer": "A mutex is a lock that provides mutual exclusion: one thread at a time may hold it, and the thread that locked it should be the one to unlock it; it protects a critical section around shared data. A semaphore is an integer counter with wait (P) and signal (V) operations. A counting semaphore lets up to N threads use a pool of resources at once, such as N database connections. A binary semaphore resembles a lock but can be signalled by a different thread, which makes it useful for signalling between threads, as in the producer-consumer problem.",
+      "key_points": [
+        "Mutex: mutual exclusion lock with ownership",
+        "Semaphore: counter with wait/signal operations",
+        "Counting semaphore allows up to N concurrent users",
+        "Semaphores can be used for signalling between threads",
+        "Example: producer-consumer or connection pool"
+      ],
+      "resource": "Solve the producer-consumer problem with a bounded buffer using semaphores.",
+      "source": "Silberschatz, Galvin & Gagne, Operating System Concepts, Ch. 6"
+    },
+    {
+      "id": "OS-004",
+      "question": "Explain virtual memory and paging. What is a page fault?",
+      "topic": "Memory Management",
+      "skills": ["Operating Systems"],
+      "roles": ["software_engineer", "backend_developer", "devops_engineer"],
+      "difficulty": "medium",
+      "category": "technical",
+      "answer": "Virtual memory gives each process its own large, contiguous address space that the OS and the memory management unit map onto physical memory. With paging, virtual memory is split into fixed-size pages and physical memory into frames; a page table maps pages to frames and the TLB caches recent translations. Pages that are not in RAM can be kept on disk; accessing one triggers a page fault, and the OS loads the page, possibly evicting another using a replacement policy such as LRU. Benefits include isolation between processes and running programs larger than RAM; excessive paging causes thrashing.",
+      "key_points": [
+        "Each process gets its own virtual address space",
+        "Pages map to physical frames via the page table; TLB caches translations",
+        "Page fault: page not in RAM, OS loads it from disk",
+        "Replacement policies such as LRU",
+        "Benefits: isolation, larger-than-RAM programs; risk: thrashing"
+      ],
+      "resource": "Work through an LRU vs FIFO page-replacement example by hand and count page faults.",
+      "source": "Silberschatz, Galvin & Gagne, Operating System Concepts, Ch. 9-10"
+    },
+    {
+      "id": "OS-005",
+      "question": "Explain common CPU scheduling algorithms and their trade-offs.",
+      "topic": "CPU Scheduling",
+      "skills": ["Operating Systems"],
+      "roles": ["software_engineer", "backend_developer"],
+      "difficulty": "medium",
+      "category": "technical",
+      "answer": "CPU scheduling decides which ready process runs next. First-Come-First-Served runs jobs in arrival order; it is simple but suffers the convoy effect. Shortest Job First minimises average waiting time but needs burst-time estimates and can starve long jobs. Priority scheduling can starve low-priority jobs unless aging is used. Round Robin gives each process a fixed time quantum in turn, which is good for responsiveness, but too small a quantum increases context-switch overhead. Real systems use multilevel feedback queues. Metrics include turnaround time, waiting time, response time and throughput.",
+      "key_points": [
+        "FCFS: simple, convoy effect",
+        "SJF: minimal average waiting time, risk of starvation",
+        "Priority scheduling and aging",
+        "Round Robin: time quantum, good response time",
+        "Metrics: waiting, turnaround, response time, throughput"
+      ],
+      "resource": "Compute average waiting time for FCFS, SJF and Round Robin on the same set of processes.",
+      "source": "Silberschatz, Galvin & Gagne, Operating System Concepts, Ch. 5"
+    },
+    {
+      "id": "OS-006",
+      "question": "What is a race condition and how do you prevent it?",
+      "topic": "Synchronization",
+      "skills": ["Operating Systems", "Java", "Python"],
+      "roles": ["software_engineer", "backend_developer", "full_stack_developer"],
+      "difficulty": "medium",
+      "category": "technical",
+      "answer": "A race condition occurs when the result of a program depends on the unpredictable timing of threads accessing shared data, and at least one of them writes. For example, two threads running count++ (read, increment, write) can lose updates. Prevention: protect critical sections with mutexes or locks, use atomic operations, use thread-safe data structures or message passing, or avoid shared mutable state altogether through immutability. Locks must be used carefully to avoid deadlocks and heavy contention.",
+      "key_points": [
+        "Outcome depends on thread timing on shared data",
+        "Needs at least one write",
+        "Example: lost updates with count++",
+        "Fix with locks, atomics, thread-safe structures",
+        "Avoid shared mutable state; beware deadlocks"
+      ],
+      "resource": "Reproduce a lost-update bug with two threads incrementing a counter, then fix it with a lock.",
+      "source": "Silberschatz, Galvin & Gagne, Operating System Concepts, Ch. 6"
+    },
+    {
+      "id": "CN-001",
+      "question": "What is the difference between TCP and UDP? Give use cases for each.",
+      "topic": "Transport Layer",
+      "skills": ["Computer Networks"],
+      "roles": ["software_engineer", "backend_developer", "full_stack_developer", "devops_engineer"],
+      "difficulty": "easy",
+      "category": "technical",
+      "answer": "TCP is connection-oriented: it uses a three-way handshake and guarantees reliable, in-order delivery through acknowledgements and retransmission, and it provides flow control and congestion control. UDP is connectionless, offers no delivery or ordering guarantees and has minimal header overhead, so it has lower latency. TCP suits web pages, APIs, email and file transfer; UDP suits real-time traffic such as video calls, online games, live streaming and DNS queries, where speed matters more than retransmitting lost packets.",
+      "key_points": [
+        "TCP: connection-oriented, three-way handshake",
+        "TCP: reliable, ordered, flow and congestion control",
+        "UDP: connectionless, no guarantees, low overhead",
+        "TCP use cases: HTTP, email, file transfer",
+        "UDP use cases: video calls, gaming, DNS"
+      ],
+      "resource": "Draw the TCP three-way handshake and connection teardown from memory.",
+      "source": "Kurose & Ross, Computer Networking: A Top-Down Approach, Ch. 3"
+    },
+    {
+      "id": "CN-002",
+      "question": "What happens when you type a URL into a browser and press Enter?",
+      "topic": "Web Fundamentals",
+      "skills": ["Computer Networks"],
+      "roles": ["software_engineer", "backend_developer", "frontend_developer", "full_stack_developer", "devops_engineer"],
+      "difficulty": "medium",
+      "category": "technical",
+      "answer": "The browser parses the URL and checks its caches. DNS resolution turns the domain into an IP address via the browser and OS caches and then a recursive resolver that queries root, TLD and authoritative servers. The browser opens a TCP connection (three-way handshake) and, for HTTPS, performs a TLS handshake to verify the server's certificate and agree on encryption keys. It sends an HTTP request; the server, often behind a CDN or load balancer, returns a response with a status code, headers and HTML. The browser parses the HTML, fetches CSS, JavaScript and images, builds the DOM and CSSOM, runs scripts, and lays out and paints the page.",
+      "key_points": [
+        "DNS resolution of the domain to an IP address",
+        "TCP connection and TLS handshake for HTTPS",
+        "HTTP request and response (status, headers, body)",
+        "Server side: load balancer/CDN, application, database",
+        "Browser rendering: DOM, CSSOM, JavaScript, layout, paint"
+      ],
+      "resource": "Open the browser's Network tab, load a site and identify DNS, connect, TLS and content download timings.",
+      "source": "Kurose & Ross, Computer Networking: A Top-Down Approach, Ch. 2"
+    },
+    {
+      "id": "CN-003",
+      "question": "What is the difference between HTTP and HTTPS? How does TLS secure a connection?",
+      "topic": "Network Security",
+      "skills": ["Computer Networks", "Cybersecurity"],
+      "roles": ["software_engineer", "backend_developer", "frontend_developer", "full_stack_developer", "devops_engineer"],
+      "difficulty": "medium",
+      "category": "technical",
+      "answer": "HTTPS is HTTP over TLS. TLS provides confidentiality by encrypting traffic, integrity so data cannot be modified undetected, and authentication of the server through certificates signed by trusted certificate authorities. During the handshake the client verifies the server's certificate and both sides agree on symmetric session keys using asymmetric cryptography for the key exchange; the bulk of the data is then encrypted with fast symmetric ciphers. HTTPS uses port 443 by default, compared with port 80 for HTTP.",
+      "key_points": [
+        "HTTPS = HTTP over TLS",
+        "Confidentiality, integrity and server authentication",
+        "Certificates signed by certificate authorities",
+        "Asymmetric key exchange, then symmetric encryption",
+        "Default ports 443 vs 80"
+      ],
+      "resource": "Inspect a site's certificate in your browser and explain the chain of trust.",
+      "source": "Kurose & Ross, Computer Networking: A Top-Down Approach, Ch. 8"
+    },
+    {
+      "id": "CN-004",
+      "question": "Explain the layers of the OSI model and how they map to the TCP/IP model.",
+      "topic": "Network Models",
+      "skills": ["Computer Networks"],
+      "roles": ["software_engineer", "backend_developer", "devops_engineer"],
+      "difficulty": "easy",
+      "category": "technical",
+      "answer": "The OSI model has seven layers: Physical (bits on the medium), Data Link (frames, MAC addresses, switches), Network (packets, IP addressing, routing), Transport (end-to-end delivery with TCP or UDP and ports), Session (managing sessions), Presentation (encoding, encryption, compression) and Application (protocols such as HTTP, DNS and SMTP). The TCP/IP model used in practice has four layers: link, internet, transport and application, where the application layer absorbs OSI's session and presentation layers. Layering lets each layer evolve independently.",
+      "key_points": [
+        "Seven OSI layers in order",
+        "Examples at each layer: switches/MAC, IP/routing, TCP/UDP, HTTP",
+        "TCP/IP model has four layers",
+        "Application layer absorbs session and presentation",
+        "Layering separates concerns"
+      ],
+      "resource": "Map one HTTP request to the layers it passes through on the way out of your laptop.",
+      "source": "Kurose & Ross, Computer Networking: A Top-Down Approach, Ch. 1"
+    },
+    {
+      "id": "CN-005",
+      "question": "How does DNS work?",
+      "topic": "DNS",
+      "skills": ["Computer Networks"],
+      "roles": ["software_engineer", "backend_developer", "devops_engineer", "full_stack_developer"],
+      "difficulty": "easy",
+      "category": "technical",
+      "answer": "DNS translates human-readable domain names into IP addresses. A client asks a recursive resolver, usually run by the ISP or a public provider. If the answer is not cached, the resolver queries a root server, which points it to the top-level-domain server (such as .com), which points it to the domain's authoritative name server, which returns the record. Common record types are A (IPv4), AAAA (IPv6), CNAME (alias), MX (mail) and TXT. Answers are cached for their TTL to reduce latency and load. DNS mostly uses UDP port 53, falling back to TCP for large responses.",
+      "key_points": [
+        "Maps domain names to IP addresses",
+        "Recursive resolver queries root, TLD and authoritative servers",
+        "Record types: A, AAAA, CNAME, MX, TXT",
+        "Caching based on TTL",
+        "Mostly UDP port 53"
+      ],
+      "resource": "Use nslookup or dig to trace how a domain resolves and read the TTLs.",
+      "source": "Kurose & Ross, Computer Networking: A Top-Down Approach, Ch. 2.4"
+    },
+    {
+      "id": "CN-006",
+      "question": "Explain the main HTTP methods and status code classes.",
+      "topic": "HTTP",
+      "skills": ["Computer Networks", "REST APIs"],
+      "roles": ["backend_developer", "frontend_developer", "full_stack_developer", "software_engineer"],
+      "difficulty": "easy",
+      "category": "technical",
+      "answer": "GET retrieves a resource and must not change server state; POST creates a resource or triggers processing; PUT replaces a resource; PATCH partially updates it; DELETE removes it. GET, PUT and DELETE are idempotent, meaning repeating them has the same effect as doing them once, while POST is not. Status codes: 2xx success (200 OK, 201 Created, 204 No Content), 3xx redirection (301 Moved Permanently, 304 Not Modified), 4xx client errors (400 Bad Request, 401 Unauthorized, 403 Forbidden, 404 Not Found, 429 Too Many Requests) and 5xx server errors (500, 502, 503).",
+      "key_points": [
+        "GET, POST, PUT, PATCH, DELETE and their purposes",
+        "Idempotency: GET/PUT/DELETE yes, POST no",
+        "2xx success with examples",
+        "4xx client errors vs 5xx server errors",
+        "401 vs 403 distinction"
+      ],
+      "resource": "Design the endpoints and status codes for a simple to-do API.",
+      "source": "IETF RFC 9110 - HTTP Semantics",
+      "source_url": "https://www.rfc-editor.org/rfc/rfc9110"
+    }
+  ]
+}

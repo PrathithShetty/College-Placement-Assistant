@@ -1,0 +1,309 @@
+{
+  "domain": "Data Structures & Algorithms",
+  "records": [
+    {
+      "id": "DSA-001",
+      "question": "What is the difference between an array and a linked list? When would you prefer one over the other?",
+      "topic": "Arrays and Linked Lists",
+      "skills": ["Data Structures"],
+      "roles": ["software_engineer", "backend_developer", "full_stack_developer", "ml_engineer"],
+      "difficulty": "easy",
+      "category": "technical",
+      "answer": "An array stores elements in contiguous memory, giving O(1) access by index but O(n) insertion or deletion in the middle because elements must shift. A linked list stores nodes that point to the next node, giving O(1) insertion or deletion when you already hold a reference to the position, but O(n) access by index and extra memory per node for pointers. Arrays are also more cache-friendly. Prefer arrays for random access and iteration, linked lists for frequent insertions and deletions at known positions.",
+      "key_points": [
+        "Arrays use contiguous memory with O(1) index access",
+        "Linked list access by index is O(n) because you traverse nodes",
+        "Linked list insert/delete is O(1) given a node reference; arrays need shifting (O(n))",
+        "Arrays are cache-friendly; linked lists use extra memory for pointers",
+        "Choice depends on the access pattern"
+      ],
+      "resource": "Practise reversing a linked list, detecting a cycle and implementing a dynamic array that doubles its capacity.",
+      "source": "Cormen et al., Introduction to Algorithms (CLRS), Ch. 10"
+    },
+    {
+      "id": "DSA-002",
+      "question": "How does a hash table work, and how are collisions handled?",
+      "topic": "Hashing",
+      "skills": ["Data Structures"],
+      "roles": ["software_engineer", "backend_developer", "full_stack_developer", "ml_engineer", "data_scientist"],
+      "difficulty": "medium",
+      "category": "technical",
+      "answer": "A hash table maps keys to array buckets using a hash function, giving average O(1) insert, lookup and delete. Collisions, where two keys map to the same bucket, are handled by separate chaining (each bucket holds a list or tree) or open addressing (probing for another slot with linear probing, quadratic probing or double hashing). Performance depends on a good hash function and the load factor; when the load factor grows too high the table is resized and keys are rehashed. The worst case is O(n) when many keys collide.",
+      "key_points": [
+        "A hash function maps each key to a bucket index",
+        "Average O(1) insert, lookup and delete",
+        "Collisions handled by chaining or open addressing (probing)",
+        "Load factor triggers resizing and rehashing",
+        "Worst case O(n) when many keys collide"
+      ],
+      "resource": "Solve two-sum, group anagrams and LRU cache using hash maps; explain the complexity of each.",
+      "source": "Cormen et al., Introduction to Algorithms (CLRS), Ch. 11"
+    },
+    {
+      "id": "DSA-003",
+      "question": "What is the difference between a stack and a queue? Give real applications of each.",
+      "topic": "Stacks and Queues",
+      "skills": ["Data Structures"],
+      "roles": ["software_engineer", "backend_developer", "full_stack_developer", "frontend_developer"],
+      "difficulty": "easy",
+      "category": "technical",
+      "answer": "A stack is last-in-first-out (LIFO): push and pop happen at the same end. It is used for the function call stack, undo/redo, expression evaluation, balanced-parentheses checking and depth-first search. A queue is first-in-first-out (FIFO): items are enqueued at the rear and dequeued at the front. It is used for breadth-first search, task scheduling, print and message queues, and buffering between producers and consumers. Both support O(1) core operations when implemented with a linked list or a circular array.",
+      "key_points": [
+        "Stack is LIFO with push/pop at one end",
+        "Queue is FIFO: enqueue at rear, dequeue at front",
+        "Stack uses: call stack, undo, parentheses matching, DFS",
+        "Queue uses: BFS, scheduling, buffering",
+        "Core operations are O(1)"
+      ],
+      "resource": "Implement a queue using two stacks and solve the valid-parentheses problem.",
+      "source": "Cormen et al., Introduction to Algorithms (CLRS), Ch. 10"
+    },
+    {
+      "id": "DSA-004",
+      "question": "Explain binary search. What are its preconditions and its time complexity?",
+      "topic": "Searching",
+      "skills": ["Algorithms"],
+      "roles": ["software_engineer", "backend_developer", "full_stack_developer", "ml_engineer"],
+      "difficulty": "easy",
+      "category": "technical",
+      "answer": "Binary search finds a target in a sorted array by comparing it with the middle element and discarding the half that cannot contain it, repeating until found or the range is empty. It runs in O(log n) time and O(1) extra space when written iteratively. Preconditions: the data must be sorted and support random access. Common pitfalls are off-by-one errors in the loop bounds and overflow when computing mid as (low + high) / 2 in fixed-width languages; use low + (high - low) / 2. The idea generalises to binary search on the answer for any monotonic condition.",
+      "key_points": [
+        "Requires sorted data with random access",
+        "Compare with the middle element and discard half each step",
+        "O(log n) time, O(1) space iteratively",
+        "Watch off-by-one errors and mid overflow",
+        "Generalises to searching over a monotonic condition"
+      ],
+      "resource": "Practise first/last occurrence of a value, search in a rotated sorted array and square root by binary search.",
+      "source": "Cormen et al., Introduction to Algorithms (CLRS), Ch. 2"
+    },
+    {
+      "id": "DSA-005",
+      "question": "Compare quicksort and merge sort. Which would you choose and why?",
+      "topic": "Sorting",
+      "skills": ["Algorithms"],
+      "roles": ["software_engineer", "backend_developer"],
+      "difficulty": "medium",
+      "category": "technical",
+      "answer": "Both are divide-and-conquer sorts with O(n log n) average time. Merge sort splits the array in halves, sorts them recursively and merges them; it is O(n log n) in the worst case and stable, but needs O(n) extra memory for arrays. Quicksort partitions around a pivot and sorts the parts in place; it is usually faster in practice thanks to cache locality and needs only O(log n) stack space on average, but its worst case is O(n^2) with bad pivots (mitigated by random or median-of-three pivots) and it is not stable. Merge sort suits linked lists, external sorting and cases needing stability.",
+      "key_points": [
+        "Both average O(n log n) using divide and conquer",
+        "Merge sort: guaranteed O(n log n), stable, O(n) extra space",
+        "Quicksort: in place, fast in practice, worst case O(n^2)",
+        "Pivot choice (random/median-of-three) avoids the worst case",
+        "Merge sort fits linked lists and external sorting"
+      ],
+      "resource": "Implement both, then explain the partition step of quicksort and the merge step of merge sort on paper.",
+      "source": "Cormen et al., Introduction to Algorithms (CLRS), Ch. 2 and 7"
+    },
+    {
+      "id": "DSA-006",
+      "question": "What is a binary search tree? What are the complexities of its operations, and why do we need balanced trees?",
+      "topic": "Trees",
+      "skills": ["Data Structures"],
+      "roles": ["software_engineer", "backend_developer"],
+      "difficulty": "medium",
+      "category": "technical",
+      "answer": "A binary search tree keeps, for every node, smaller keys in the left subtree and larger keys in the right subtree, so an in-order traversal returns the keys in sorted order. Search, insert and delete take O(h), where h is the height. With random insertions h is about log n, but inserting sorted data makes the tree degenerate into a linked list with h = n. Self-balancing trees such as AVL and red-black trees use rotations to keep h = O(log n), guaranteeing O(log n) operations. Databases use related balanced structures such as B-trees.",
+      "key_points": [
+        "Left subtree keys are smaller, right subtree keys are larger",
+        "In-order traversal gives sorted order",
+        "Operations are O(h)",
+        "Sorted inserts make an unbalanced tree degrade to O(n)",
+        "AVL/red-black trees keep height O(log n) with rotations"
+      ],
+      "resource": "Practise validating a BST, finding the lowest common ancestor and the kth smallest element.",
+      "source": "Cormen et al., Introduction to Algorithms (CLRS), Ch. 12-13"
+    },
+    {
+      "id": "DSA-007",
+      "question": "Explain the different ways to traverse a binary tree and where each is useful.",
+      "topic": "Trees",
+      "skills": ["Data Structures", "Algorithms"],
+      "roles": ["software_engineer", "backend_developer", "frontend_developer"],
+      "difficulty": "easy",
+      "category": "technical",
+      "answer": "Depth-first traversals: pre-order (node, left, right) is useful to copy or serialise a tree; in-order (left, node, right) visits a BST in sorted order; post-order (left, right, node) is useful to delete a tree or evaluate expression trees. Breadth-first or level-order traversal visits nodes level by level using a queue, useful for shortest-depth problems and printing levels. DFS can be written recursively or iteratively with an explicit stack. Every traversal visits each node once, so it is O(n) time.",
+      "key_points": [
+        "Pre-order, in-order and post-order are depth-first",
+        "In-order on a BST gives sorted output",
+        "Level-order (BFS) uses a queue",
+        "DFS can be recursive or use an explicit stack",
+        "All traversals are O(n)"
+      ],
+      "resource": "Write all four traversals iteratively and solve 'maximum depth' and 'level order' problems.",
+      "source": "Cormen et al., Introduction to Algorithms (CLRS), Ch. 12"
+    },
+    {
+      "id": "DSA-008",
+      "question": "Compare BFS and DFS on graphs. When would you use each?",
+      "topic": "Graphs",
+      "skills": ["Algorithms", "Data Structures"],
+      "roles": ["software_engineer", "backend_developer", "ml_engineer"],
+      "difficulty": "medium",
+      "category": "technical",
+      "answer": "Breadth-first search explores a graph level by level using a queue; on unweighted graphs it finds shortest paths in number of edges. Depth-first search follows each branch as deep as possible using recursion or a stack; it is used for cycle detection, topological sorting, finding connected components and checking path existence. Both run in O(V + E) with adjacency lists and need a visited set to avoid infinite loops on graphs with cycles. BFS may use more memory on wide graphs, DFS on very deep graphs.",
+      "key_points": [
+        "BFS uses a queue and explores level by level",
+        "BFS gives shortest paths on unweighted graphs",
+        "DFS uses recursion/stack; used for cycles, topological sort, components",
+        "Both are O(V + E) with adjacency lists",
+        "A visited set prevents revisiting nodes"
+      ],
+      "resource": "Solve number of islands, course schedule (topological sort) and shortest path in a grid.",
+      "source": "Cormen et al., Introduction to Algorithms (CLRS), Ch. 22"
+    },
+    {
+      "id": "DSA-009",
+      "question": "How does Dijkstra's algorithm work, and when does it fail?",
+      "topic": "Graphs",
+      "skills": ["Algorithms"],
+      "roles": ["software_engineer", "backend_developer"],
+      "difficulty": "hard",
+      "category": "technical",
+      "answer": "Dijkstra's algorithm finds single-source shortest paths in a graph with non-negative edge weights. It keeps tentative distances, repeatedly extracts the unvisited vertex with the smallest distance from a min-priority queue, finalises it, and relaxes its outgoing edges. With a binary heap it runs in O((V + E) log V). It fails with negative edge weights because a vertex that was already finalised could later be reached by a shorter path. Bellman-Ford handles negative weights and detects negative cycles in O(VE).",
+      "key_points": [
+        "Single-source shortest paths with non-negative weights",
+        "Greedy: extract the closest unvisited vertex from a min-heap",
+        "Relax outgoing edges to update distances",
+        "O((V + E) log V) with a binary heap",
+        "Fails on negative weights; use Bellman-Ford"
+      ],
+      "resource": "Implement Dijkstra with a heap and trace it by hand on a small weighted graph.",
+      "source": "Cormen et al., Introduction to Algorithms (CLRS), Ch. 24"
+    },
+    {
+      "id": "DSA-010",
+      "question": "What is dynamic programming? Explain it with an example.",
+      "topic": "Dynamic Programming",
+      "skills": ["Algorithms"],
+      "roles": ["software_engineer", "backend_developer", "ml_engineer"],
+      "difficulty": "medium",
+      "category": "technical",
+      "answer": "Dynamic programming solves problems that have overlapping subproblems and optimal substructure by solving each subproblem once and storing the result. Top-down memoisation adds a cache to a recursive solution; bottom-up tabulation fills a table in dependency order. For example, naive recursive Fibonacci is exponential, but with memoisation or a simple loop it becomes O(n). Classic DP problems include 0/1 knapsack, longest common subsequence, coin change and edit distance. The key steps are defining the state, writing the recurrence, setting base cases and choosing the evaluation order.",
+      "key_points": [
+        "Needs overlapping subproblems and optimal substructure",
+        "Memoisation (top-down) vs tabulation (bottom-up)",
+        "Stores subproblem results to avoid recomputation",
+        "Concrete example such as Fibonacci, knapsack or LCS",
+        "Define state, recurrence, base cases and order"
+      ],
+      "resource": "Solve climbing stairs, coin change, longest common subsequence and 0/1 knapsack; write the recurrence first.",
+      "source": "Cormen et al., Introduction to Algorithms (CLRS), Ch. 15"
+    },
+    {
+      "id": "DSA-011",
+      "question": "What is time complexity and Big-O notation? How do you analyse the complexity of an algorithm?",
+      "topic": "Complexity Analysis",
+      "skills": ["Algorithms"],
+      "roles": ["software_engineer", "backend_developer", "full_stack_developer", "frontend_developer", "ml_engineer", "data_scientist"],
+      "difficulty": "easy",
+      "category": "technical",
+      "answer": "Time complexity describes how running time grows with input size n. Big-O gives an asymptotic upper bound, ignoring constants and lower-order terms: O(1) constant, O(log n) as in binary search, O(n) for a single loop, O(n log n) for efficient sorting, O(n^2) for nested loops over the input. To analyse an algorithm, count how many times the dominant operation runs as a function of n, usually for the worst case, and also consider space complexity. Amortised analysis applies to operations such as appending to a dynamic array.",
+      "key_points": [
+        "Describes growth of time (or space) with input size",
+        "Big-O is an upper bound; drop constants and lower-order terms",
+        "Common classes: O(1), O(log n), O(n), O(n log n), O(n^2)",
+        "Count the dominant operation, usually worst case",
+        "Consider space complexity and amortised cost too"
+      ],
+      "resource": "For each solution you write this week, state its time and space complexity before running it.",
+      "source": "Cormen et al., Introduction to Algorithms (CLRS), Ch. 3"
+    },
+    {
+      "id": "DSA-012",
+      "question": "What is a heap, and where are priority queues used?",
+      "topic": "Heaps and Priority Queues",
+      "skills": ["Data Structures"],
+      "roles": ["software_engineer", "backend_developer"],
+      "difficulty": "medium",
+      "category": "technical",
+      "answer": "A binary heap is a complete binary tree, stored in an array, in which every parent is smaller than or equal to its children (min-heap) or larger (max-heap). Insert and extract-min take O(log n) by sifting up or down, peeking at the minimum is O(1), and building a heap from n items takes O(n). Priority queues built on heaps are used in Dijkstra's algorithm, task and event scheduling, merging k sorted lists, finding the top k elements and heap sort.",
+      "key_points": [
+        "Complete binary tree stored in an array with the heap property",
+        "Insert and extract are O(log n); peek is O(1)",
+        "Building a heap is O(n)",
+        "Used for Dijkstra, scheduling, top-k, merging k lists",
+        "Min-heap vs max-heap"
+      ],
+      "resource": "Solve kth largest element, merge k sorted lists and find the median from a data stream.",
+      "source": "Cormen et al., Introduction to Algorithms (CLRS), Ch. 6"
+    },
+    {
+      "id": "DSA-013",
+      "question": "How would you find the length of the longest substring without repeating characters? Explain your approach and its complexity.",
+      "topic": "Sliding Window",
+      "skills": ["Algorithms", "Data Structures"],
+      "roles": ["software_engineer", "backend_developer", "full_stack_developer"],
+      "difficulty": "medium",
+      "category": "technical",
+      "answer": "Use a sliding window with two pointers, left and right, and a hash map storing the last index of each character. Move right across the string; if the current character was last seen at an index greater than or equal to left, move left to one past that index. Update the character's last index and track the maximum window length right - left + 1. Each character is processed once, so the solution runs in O(n) time with O(k) space for the character set, compared with O(n^2) or worse for checking every substring.",
+      "key_points": [
+        "Sliding window with left and right pointers",
+        "Hash map of last-seen index per character",
+        "Move left past the previous occurrence on a repeat",
+        "Track the maximum window length",
+        "O(n) time, O(k) space vs brute force O(n^2)+"
+      ],
+      "resource": "Practise sliding-window problems: minimum window substring, maximum sum subarray of size k.",
+      "source": "Common coding-interview pattern; see CLRS for hashing background"
+    },
+    {
+      "id": "DSA-014",
+      "question": "What is recursion? What are its risks and how can you avoid them?",
+      "topic": "Recursion",
+      "skills": ["Algorithms"],
+      "roles": ["software_engineer", "backend_developer", "full_stack_developer", "frontend_developer"],
+      "difficulty": "easy",
+      "category": "technical",
+      "answer": "Recursion is when a function solves a problem by calling itself on smaller inputs until it reaches a base case. Every call adds a frame to the call stack, so a missing or wrong base case causes infinite recursion and a stack overflow, and very deep recursion can exceed the stack limit (Python's default recursion limit is about 1000). Recomputing the same subproblems can also make it exponential. Remedies are correct base cases, memoisation, converting the recursion to iteration with an explicit stack, and limiting depth.",
+      "key_points": [
+        "Function calls itself on smaller inputs until a base case",
+        "Each call uses a stack frame",
+        "Missing base case or deep recursion causes stack overflow",
+        "Repeated subproblems can cause exponential time",
+        "Use memoisation or iteration with an explicit stack"
+      ],
+      "resource": "Write recursive and iterative versions of factorial, tree depth and permutations.",
+      "source": "Cormen et al., Introduction to Algorithms (CLRS), Ch. 4"
+    },
+    {
+      "id": "DSA-015",
+      "question": "What is a trie, and when would you use one?",
+      "topic": "Tries",
+      "skills": ["Data Structures"],
+      "roles": ["software_engineer", "backend_developer"],
+      "difficulty": "medium",
+      "category": "technical",
+      "answer": "A trie, or prefix tree, stores strings character by character: each path from the root spells a prefix and nodes mark where complete words end. Insert and search take O(L) for a word of length L, independent of how many words are stored, and all words sharing a prefix sit under one node. Tries are used for autocomplete, spell checking, counting words with a given prefix and longest-prefix matching in IP routing. The trade-off is memory, because each node keeps a map or array of children.",
+      "key_points": [
+        "Tree where each path spells a prefix",
+        "Insert/search in O(L) for word length L",
+        "Shared prefixes share nodes",
+        "Used for autocomplete, spell check, prefix queries",
+        "Memory overhead for child pointers"
+      ],
+      "resource": "Implement a trie with insert, search and startsWith, then build a simple autocomplete.",
+      "source": "Sedgewick & Wayne, Algorithms, 4th ed., Section 5.2"
+    },
+    {
+      "id": "DSA-016",
+      "question": "How do you detect a cycle in a linked list, and how do you find where the cycle starts?",
+      "topic": "Arrays and Linked Lists",
+      "skills": ["Data Structures", "Algorithms"],
+      "roles": ["software_engineer", "backend_developer"],
+      "difficulty": "medium",
+      "category": "technical",
+      "answer": "Use Floyd's tortoise-and-hare algorithm: move a slow pointer one step and a fast pointer two steps at a time. If there is a cycle they eventually meet; otherwise the fast pointer reaches null. This takes O(n) time and O(1) space. To find the start of the cycle, reset one pointer to the head and move both pointers one step at a time; they meet at the first node of the cycle. A simpler alternative stores visited nodes in a hash set, which costs O(n) extra space.",
+      "key_points": [
+        "Floyd's slow (1 step) and fast (2 steps) pointers",
+        "Pointers meet if a cycle exists; fast hits null otherwise",
+        "O(n) time and O(1) space",
+        "Reset one pointer to head to find the cycle start",
+        "Hash-set alternative uses O(n) space"
+      ],
+      "resource": "Solve linked list cycle I and II, then explain why the meeting point logic works.",
+      "source": "Knuth, The Art of Computer Programming, Vol. 2 (cycle detection)"
+    }
+  ]
+}

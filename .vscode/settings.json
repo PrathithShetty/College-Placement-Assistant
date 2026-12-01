@@ -1,0 +1,14 @@
+{
+  // Use the project's virtual environment everywhere in VS Code
+  // (editor, new terminals, the Run button and the Testing panel).
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv/Scripts/python.exe",
+  "python.terminal.activateEnvironment": true,
+  "python.testing.pytestEnabled": true,
+  "python.testing.unittestEnabled": false,
+  "python.testing.pytestArgs": ["tests"],
+  "files.exclude": {
+    "**/__pycache__": true,
+    ".pytest_cache": true,
+    ".cache": true
+  }
+}

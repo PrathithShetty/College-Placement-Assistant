@@ -1,0 +1,195 @@
+{
+  "domain": "Behavioral & HR",
+  "records": [
+    {
+      "id": "HR-001",
+      "question": "Tell me about yourself.",
+      "topic": "Self Introduction",
+      "skills": [],
+      "roles": ["general"],
+      "difficulty": "easy",
+      "category": "hr",
+      "answer": "Give a 60-90 second structured pitch rather than reading out your resume. Present: your degree, specialisation and current focus. Past: one or two of your strongest projects or internship experiences, each with a concrete result. Future: why this role and company fit your goals. Tailor it to the job description by highlighting the most relevant skills, and end with a natural hook the interviewer can ask about. Leave out personal details unrelated to the job.",
+      "key_points": [
+        "Present: degree, specialisation and current focus",
+        "Past: one or two strongest projects or internships with results",
+        "Future: why this role fits your goals",
+        "Tailored to the role and about 60-90 seconds long",
+        "Ends with something worth asking about"
+      ],
+      "resource": "Write your pitch, read it aloud with a timer, and cut it to 90 seconds.",
+      "source": "Standard campus-placement interview guidance (present-past-future structure)"
+    },
+    {
+      "id": "HR-002",
+      "question": "Why should we hire you?",
+      "topic": "Motivation and Fit",
+      "skills": [],
+      "roles": ["general"],
+      "difficulty": "easy",
+      "category": "hr",
+      "answer": "Connect three things: the key requirements of the role, your evidence for each one (skills, projects, internships, results), and what makes you distinctive, such as a highly relevant project, fast learning or strong ownership. Be confident but specific and honest, keep it to about a minute, and finish with genuine enthusiasm for contributing to the team. Avoid generic claims such as 'I am hardworking' without evidence.",
+      "key_points": [
+        "Map the role's key requirements",
+        "Give evidence for each requirement",
+        "State what makes you distinctive",
+        "Specific and honest, about one minute",
+        "Close with enthusiasm for the team's work"
+      ],
+      "resource": "List the top three requirements from a job description and one piece of evidence for each.",
+      "source": "Standard campus-placement interview guidance"
+    },
+    {
+      "id": "HR-003",
+      "question": "What are your strengths and weaknesses?",
+      "topic": "Self Awareness",
+      "skills": [],
+      "roles": ["general"],
+      "difficulty": "easy",
+      "category": "hr",
+      "answer": "For strengths, choose two or three that matter for the role and back each with a short example. For a weakness, choose a genuine but non-critical one, show self-awareness and explain the concrete steps you are taking to improve, with evidence of progress - for example, 'I used to hesitate to ask questions; now I timebox being stuck to 30 minutes and then ask'. Avoid cliches such as 'I work too hard' and weaknesses that are core requirements of the job.",
+      "key_points": [
+        "Two or three role-relevant strengths",
+        "An example for each strength",
+        "A genuine, non-critical weakness",
+        "Concrete improvement steps with evidence",
+        "Avoid cliches and job-critical weaknesses"
+      ],
+      "resource": "Write one strength story and one weakness-with-improvement story using real examples.",
+      "source": "Standard campus-placement interview guidance"
+    },
+    {
+      "id": "HR-004",
+      "question": "Why do you want to join our company, and where do you see yourself in five years?",
+      "topic": "Motivation and Fit",
+      "skills": [],
+      "roles": ["general"],
+      "difficulty": "easy",
+      "category": "hr",
+      "answer": "Show that you researched the company - its products, technology, culture or recent news - and connect specific points to your own interests and skills, such as a product you have used or a technology stack you have worked with. For the five-year question, show ambition aligned with the role: deepening expertise, owning larger features or projects, mentoring others and growing towards a senior or specialist role, and explain how this position helps you get there. Avoid answers focused only on salary or brand name.",
+      "key_points": [
+        "Specific research about the company",
+        "Link the company to your own skills and interests",
+        "Realistic growth path aligned with the role",
+        "How this role helps you grow",
+        "Avoid salary-only or generic answers"
+      ],
+      "resource": "Research one target company for 20 minutes and note three specific reasons you want to join.",
+      "source": "Standard campus-placement interview guidance"
+    },
+    {
+      "id": "BEH-001",
+      "question": "Tell me about a time you had a disagreement with a teammate. How did you handle it?",
+      "topic": "Teamwork and Conflict",
+      "skills": [],
+      "roles": ["general"],
+      "difficulty": "medium",
+      "category": "behavioral",
+      "answer": "Use the STAR structure. Situation: briefly set the context - the project, the team and what was at stake. Task: what you were responsible for. Action: how you listened to understand the other person's view, focused on the shared goal and on data rather than personalities, proposed options or a compromise, and escalated respectfully only if needed. Result: the outcome for the project and for the working relationship, ideally measurable, plus what you learned about collaboration. Do not blame the teammate.",
+      "key_points": [
+        "Situation and task set briefly",
+        "Listened to understand the other view",
+        "Focused on the shared goal and facts, proposed a solution",
+        "Clear result for the project and relationship",
+        "Lesson learned; no blaming"
+      ],
+      "resource": "Prepare one conflict story from a group project in STAR format, under two minutes.",
+      "source": "STAR interview method (standard behavioral-interview guidance)"
+    },
+    {
+      "id": "BEH-002",
+      "question": "Describe a time you failed or made a mistake. What did you learn?",
+      "topic": "Failure and Learning",
+      "skills": [],
+      "roles": ["general"],
+      "difficulty": "medium",
+      "category": "behavioral",
+      "answer": "Choose a real but non-catastrophic failure where you had ownership. Using STAR, explain the situation and what went wrong, take responsibility without making excuses, and describe the concrete actions you took to recover or limit the impact and the result. Most importantly, explain what you learned and how you changed your approach afterwards, with evidence that you applied the lesson in a later situation.",
+      "key_points": [
+        "A real failure with personal ownership",
+        "Takes responsibility without excuses",
+        "Concrete recovery actions",
+        "Result of those actions",
+        "Lesson learned and evidence it was applied later"
+      ],
+      "resource": "Write down one failure story and the specific habit you changed because of it.",
+      "source": "STAR interview method (standard behavioral-interview guidance)"
+    },
+    {
+      "id": "BEH-003",
+      "question": "Tell me about a time you worked under a tight deadline.",
+      "topic": "Time Management",
+      "skills": [],
+      "roles": ["general"],
+      "difficulty": "medium",
+      "category": "behavioral",
+      "answer": "Use STAR. Describe the deadline and why it was tight, then your actions: breaking the work into tasks, prioritising the must-haves, communicating early with teammates or mentors about risks and scope, and staying focused, for example by timeboxing and cutting non-essential features. Share the result - delivered on time, and what was deferred - and what you would plan differently next time to avoid the crunch.",
+      "key_points": [
+        "Context: what the deadline was and why it was tight",
+        "Broke down and prioritised the work",
+        "Communicated risks and scope early",
+        "Outcome with specifics",
+        "What you would do differently"
+      ],
+      "resource": "Prepare a deadline story from a hackathon, lab submission or internship.",
+      "source": "STAR interview method (standard behavioral-interview guidance)"
+    },
+    {
+      "id": "BEH-004",
+      "question": "Give an example of a time you took initiative or showed leadership.",
+      "topic": "Leadership and Initiative",
+      "skills": [],
+      "roles": ["general"],
+      "difficulty": "medium",
+      "category": "behavioral",
+      "answer": "Choose an example where you acted without being asked, such as organising a college event, leading a module of a team project, mentoring juniors or automating a tedious task. Explain the situation and the gap you noticed, the specific actions you took to drive the work or motivate others, how you handled obstacles, and the measurable outcome, such as time saved, number of participants or adoption. Leadership is about influence and ownership, not a title.",
+      "key_points": [
+        "Acted without being asked",
+        "The gap or problem you noticed",
+        "Specific actions to drive work or motivate others",
+        "How obstacles were handled",
+        "Measurable outcome"
+      ],
+      "resource": "Quantify the outcome of one initiative you took (people, hours saved, results).",
+      "source": "STAR interview method (standard behavioral-interview guidance)"
+    },
+    {
+      "id": "BEH-005",
+      "question": "Tell me about a time you had to learn a new technology quickly.",
+      "topic": "Learning Agility",
+      "skills": [],
+      "roles": ["general"],
+      "difficulty": "easy",
+      "category": "behavioral",
+      "answer": "Use STAR: describe the situation that required the new technology, such as a hackathon, an internship task or a course project; how you learned efficiently through official documentation, a small prototype, tutorials and asking for help; and how you applied it to deliver something concrete. Close with the result and how this approach will help you pick up new tools on the job.",
+      "key_points": [
+        "Situation requiring the new technology",
+        "Learning strategy (docs, prototype, asking for help)",
+        "Applied it to deliver something concrete",
+        "Result with specifics",
+        "How the approach transfers to the job"
+      ],
+      "resource": "Prepare a story about the fastest you learned a tool, including what you built with it.",
+      "source": "STAR interview method (standard behavioral-interview guidance)"
+    },
+    {
+      "id": "BEH-006",
+      "question": "Describe a challenging technical problem you solved in a project. How did you approach it?",
+      "topic": "Problem Solving",
+      "skills": [],
+      "roles": ["general"],
+      "difficulty": "medium",
+      "category": "behavioral",
+      "answer": "Pick a problem that was genuinely hard for you, such as a performance bottleneck, a tricky bug or an integration issue. Explain the context and impact, then your approach step by step: how you reproduced and narrowed down the problem, the hypotheses you tested, the tools you used (logs, debugger, profiler) and the alternatives you considered with their trade-offs. Describe the fix, the measurable result, and what you would do to prevent similar problems.",
+      "key_points": [
+        "A genuinely hard problem with context and impact",
+        "Systematic approach: reproduce, isolate, test hypotheses",
+        "Tools used and alternatives considered",
+        "The fix and measurable result",
+        "Prevention or lesson learned"
+      ],
+      "resource": "Write a one-paragraph debugging story from your best project, including a number (time, speed, accuracy).",
+      "source": "STAR interview method (standard behavioral-interview guidance)"
+    }
+  ]
+}

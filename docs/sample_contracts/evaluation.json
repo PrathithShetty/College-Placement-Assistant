@@ -1,0 +1,382 @@
+{
+  "session_id": "20261115-170423-c5bd",
+  "target_role": "Software Engineer",
+  "items": [
+    {
+      "question": {
+        "id": "q1",
+        "question": "Walk me through your project \"Smart Attendance System\". What problem did it solve, what was your own contribution, and why did you choose Python, OpenCV, Flask?",
+        "category": "project",
+        "topic": "Project deep-dive",
+        "difficulty": "medium",
+        "skills": [
+          "Python",
+          "OpenCV",
+          "Flask",
+          "MySQL",
+          "REST APIs"
+        ],
+        "rationale": "Based on the project \"Smart Attendance System\" on your resume - interviewers almost always ask about it.",
+        "source_ids": [],
+        "expected_points": [
+          "States the problem the project solved and who it was for",
+          "Explains your own specific contribution, not only the team's",
+          "Justifies the main technical choices such as Python, OpenCV, Flask and the overall design",
+          "Describes a challenge you faced and how you solved it",
+          "Mentions a result, metric or key learning"
+        ],
+        "origin": "template"
+      },
+      "answer": {
+        "question_id": "q1",
+        "text": "The Smart Attendance System solved slow manual roll-calls for 60 students. I designed the Flask REST API and MySQL schema. I chose OpenCV because it has reliable face detection. One challenge was false matches in poor lighting, so I added a confidence threshold. As a result attendance took 10 minutes less per lecture and I learned to plan the schema early.",
+        "skipped": false,
+        "time_taken_s": 60.0,
+        "submitted_at": "2026-11-15T11:34:23+00:00"
+      },
+      "evaluation": {
+        "question_id": "q1",
+        "scores": {
+          "correctness": 4,
+          "relevance": 4,
+          "clarity": 5,
+          "technical_depth": 4
+        },
+        "overall": 4.2,
+        "percentage": 80.0,
+        "rationale": "Rule-based estimate: covered 5 and partly covered 0 of 5 expected points; 61 words.",
+        "strengths": [
+          "You covered key points such as: States the problem the project solved and who it was for.",
+          "Your answer is well structured and easy to follow.",
+          "You explained your own actions clearly."
+        ],
+        "improvements": [
+          "To stand out, add a precise number (impact, scale or time saved) and say what you would do differently next time."
+        ],
+        "missing_points": [],
+        "model_answer_outline": "- Situation: brief context\n- Task: what you were responsible for\n- Action: what *you* did and why\n- Result: measurable outcome and what you learned",
+        "follow_up_question": "If this project had 10x more users, what would you change first and why?",
+        "topics_to_review": [],
+        "method": "heuristic",
+        "latency_ms": 1.56,
+        "warnings": [],
+        "evaluated_at": "2026-11-15T11:34:23+00:00"
+      }
+    },
+    {
+      "question": {
+        "id": "q2",
+        "question": "What is a binary search tree? What are the complexities of its operations, and why do we need balanced trees?",
+        "category": "technical",
+        "topic": "Trees",
+        "difficulty": "medium",
+        "skills": [
+          "Data Structures"
+        ],
+        "rationale": "You list Data Structures on your resume, and Trees is commonly tested for Software Engineer roles.",
+        "source_ids": [
+          "DSA-006"
+        ],
+        "expected_points": [
+          "Left subtree keys are smaller, right subtree keys are larger",
+          "In-order traversal gives sorted order",
+          "Operations are O(h)",
+          "Sorted inserts make an unbalanced tree degrade to O(n)",
+          "AVL/red-black trees keep height O(log n) with rotations"
+        ],
+        "origin": "knowledge_base"
+      },
+      "answer": {
+        "question_id": "q2",
+        "text": "A binary search tree keeps, for every node, smaller keys in the left subtree and larger keys in the right subtree, so an in-order traversal returns the keys in sorted order. Search, insert and delete take O(h), where h is the height. With random insertions h is about log n, but inserting sorted data makes the tree degenerate into a linked list with h = n. Self-balancing trees such as AVL and red-black trees use rotations to keep h = O(log n), guaranteeing O(log n) operations. Databases use related balanced structures such as B-trees.",
+        "skipped": false,
+        "time_taken_s": 60.0,
+        "submitted_at": "2026-11-15T11:34:23+00:00"
+      },
+      "evaluation": {
+        "question_id": "q2",
+        "scores": {
+          "correctness": 5,
+          "relevance": 5,
+          "clarity": 4,
+          "technical_depth": 4
+        },
+        "overall": 4.6,
+        "percentage": 90.0,
+        "rationale": "Rule-based estimate: covered 5 and partly covered 0 of 5 expected points; 95 words.",
+        "strengths": [
+          "You covered key points such as: Left subtree keys are smaller, right subtree keys are larger.",
+          "Your answer is well structured and easy to follow.",
+          "Good use of a concrete example."
+        ],
+        "improvements": [
+          "Mention a trade-off or when you would choose an alternative approach."
+        ],
+        "missing_points": [],
+        "model_answer_outline": "A binary search tree keeps, for every node, smaller keys in the left subtree and larger keys in the right subtree, so an in-order traversal returns the keys in sorted order. Search, insert and delete take O(h), where h is the height. With random insertions h is about log n, but inserting sorted data makes the tree degenerate into a linked list with h = n. Self-balancing trees such as AVL and red-black trees use rotations to keep h = O(log n), guaranteeing O(log n) operations. Databases use related balanced structures such as B-trees.",
+        "follow_up_question": "Can you give a real-world scenario where Trees matters, and what trade-offs are involved?",
+        "topics_to_review": [],
+        "method": "heuristic",
+        "latency_ms": 2.14,
+        "warnings": [],
+        "evaluated_at": "2026-11-15T11:34:23+00:00"
+      }
+    },
+    {
+      "question": {
+        "id": "q3",
+        "question": "What are decorators in Python? Give an example of where you would use one.",
+        "category": "technical",
+        "topic": "Python Advanced",
+        "difficulty": "medium",
+        "skills": [
+          "Python",
+          "Flask",
+          "FastAPI"
+        ],
+        "rationale": "You list Python on your resume, and Python Advanced is commonly tested for Software Engineer roles.",
+        "source_ids": [
+          "PY-003"
+        ],
+        "expected_points": [
+          "Function that takes a function and returns a wrapped function",
+          "@decorator is shorthand for func = decorator(func)",
+          "Uses: logging, timing, caching, auth, routing",
+          "functools.wraps preserves metadata",
+          "Relies on first-class functions and closures"
+        ],
+        "origin": "knowledge_base"
+      },
+      "answer": {
+        "question_id": "q3",
+        "text": "A decorator is a callable that takes a function (or class) and returns a new callable that usually wraps the original, adding behaviour before or after it without changing its code.",
+        "skipped": false,
+        "time_taken_s": 60.0,
+        "submitted_at": "2026-11-15T11:34:23+00:00"
+      },
+      "evaluation": {
+        "question_id": "q3",
+        "scores": {
+          "correctness": 3,
+          "relevance": 2,
+          "clarity": 4,
+          "technical_depth": 1
+        },
+        "overall": 2.55,
+        "percentage": 38.7,
+        "rationale": "Rule-based estimate: covered 1 and partly covered 3 of 5 expected points; 31 words.",
+        "strengths": [
+          "You covered key points such as: Function that takes a function and returns a wrapped function.",
+          "Your answer is well structured and easy to follow."
+        ],
+        "improvements": [
+          "Also cover: Uses: logging, timing, caching, auth, routing.",
+          "Add a concrete example from your projects, internship or coursework.",
+          "Mention a trade-off or when you would choose an alternative approach."
+        ],
+        "missing_points": [
+          "Uses: logging, timing, caching, auth, routing",
+          "@decorator is shorthand for func = decorator(func)",
+          "functools.wraps preserves metadata",
+          "Relies on first-class functions and closures"
+        ],
+        "model_answer_outline": "A decorator is a callable that takes a function (or class) and returns a new callable that usually wraps the original, adding behaviour before or after it without changing its code. The @decorator syntax is shorthand for func = decorator(func). Common uses are logging, timing, caching (functools.lru_cache), access control and input validation, and frameworks use them for routing, such as @app.route in Flask or @app.get in FastAPI. Inside the wrapper, functools.wraps preserves the original function's name and docstring. Decorators work because functions are first-class objects and closures capture the wrapped function.",
+        "follow_up_question": "Can you give a real-world scenario where Python Advanced matters, and what trade-offs are involved?",
+        "topics_to_review": [
+          "Python Advanced"
+        ],
+        "method": "heuristic",
+        "latency_ms": 0.76,
+        "warnings": [],
+        "evaluated_at": "2026-11-15T11:34:23+00:00"
+      }
+    },
+    {
+      "question": {
+        "id": "q4",
+        "question": "What is the difference between an abstract class and an interface? When would you use each?",
+        "category": "technical",
+        "topic": "OOP Principles",
+        "difficulty": "medium",
+        "skills": [
+          "OOP",
+          "Java"
+        ],
+        "rationale": "You list OOP on your resume, and OOP Principles is commonly tested for Software Engineer roles.",
+        "source_ids": [
+          "OOP-003"
+        ],
+        "expected_points": [
+          "Abstract classes can hold state, constructors and concrete methods",
+          "Single inheritance for classes; multiple interfaces can be implemented",
+          "Interfaces define a contract; default/static methods since Java 8",
+          "Abstract class for related classes sharing code",
+          "Interface for a capability shared by unrelated classes"
+        ],
+        "origin": "knowledge_base"
+      },
+      "answer": {
+        "question_id": "q4",
+        "text": "An abstract class can have fields, constructors and both abstract and concrete methods, and a class can extend only one abstract class. An interface defines a contract; since Java 8 it can contain default and static methods but no instance state, and a class can implement many interfaces. Use an abstract class to share code and state among closely related classes (an is-a relationship) and an interface to describe a capability that unrelated classes can provide (a can-do relationship), such as Comparable or Runnable.",
+        "skipped": false,
+        "time_taken_s": 60.0,
+        "submitted_at": "2026-11-15T11:34:23+00:00"
+      },
+      "evaluation": {
+        "question_id": "q4",
+        "scores": {
+          "correctness": 5,
+          "relevance": 5,
+          "clarity": 5,
+          "technical_depth": 4
+        },
+        "overall": 4.8,
+        "percentage": 95.0,
+        "rationale": "Rule-based estimate: covered 5 and partly covered 0 of 5 expected points; 84 words.",
+        "strengths": [
+          "You covered key points such as: Abstract classes can hold state, constructors and concrete methods.",
+          "Your answer is well structured and easy to follow.",
+          "Good use of a concrete example."
+        ],
+        "improvements": [
+          "Mention a trade-off or when you would choose an alternative approach."
+        ],
+        "missing_points": [],
+        "model_answer_outline": "An abstract class can have fields, constructors and both abstract and concrete methods, and a class can extend only one abstract class. An interface defines a contract; since Java 8 it can contain default and static methods but no instance state, and a class can implement many interfaces. Use an abstract class to share code and state among closely related classes (an is-a relationship) and an interface to describe a capability that unrelated classes can provide (a can-do relationship), such as Comparable or Runnable.",
+        "follow_up_question": "Can you give a real-world scenario where OOP Principles matters, and what trade-offs are involved?",
+        "topics_to_review": [],
+        "method": "heuristic",
+        "latency_ms": 1.9,
+        "warnings": [],
+        "evaluated_at": "2026-11-15T11:34:23+00:00"
+      }
+    },
+    {
+      "question": {
+        "id": "q5",
+        "question": "How does Dijkstra's algorithm work, and when does it fail?",
+        "category": "technical",
+        "topic": "Graphs",
+        "difficulty": "hard",
+        "skills": [
+          "Algorithms"
+        ],
+        "rationale": "You list Algorithms on your resume, and Graphs is commonly tested for Software Engineer roles.",
+        "source_ids": [
+          "DSA-009"
+        ],
+        "expected_points": [
+          "Single-source shortest paths with non-negative weights",
+          "Greedy: extract the closest unvisited vertex from a min-heap",
+          "Relax outgoing edges to update distances",
+          "O((V + E) log V) with a binary heap",
+          "Fails on negative weights; use Bellman-Ford"
+        ],
+        "origin": "knowledge_base"
+      },
+      "answer": {
+        "question_id": "q5",
+        "text": "Dijkstra's algorithm finds single-source shortest paths in a graph with non-negative edge weights.",
+        "skipped": false,
+        "time_taken_s": 60.0,
+        "submitted_at": "2026-11-15T11:34:23+00:00"
+      },
+      "evaluation": {
+        "question_id": "q5",
+        "scores": {
+          "correctness": 3,
+          "relevance": 5,
+          "clarity": 3,
+          "technical_depth": 1
+        },
+        "overall": 3.1,
+        "percentage": 52.5,
+        "rationale": "Rule-based estimate: covered 1 and partly covered 1 of 5 expected points; 13 words.",
+        "strengths": [
+          "You covered key points such as: Single-source shortest paths with non-negative weights."
+        ],
+        "improvements": [
+          "Also cover: Greedy: extract the closest unvisited vertex from a min-heap.",
+          "Also cover: Relax outgoing edges to update distances.",
+          "Expand your answer to 4-6 sentences that explain how and why, not just what."
+        ],
+        "missing_points": [
+          "Greedy: extract the closest unvisited vertex from a min-heap",
+          "Relax outgoing edges to update distances",
+          "O((V + E) log V) with a binary heap",
+          "Fails on negative weights; use Bellman-Ford"
+        ],
+        "model_answer_outline": "Dijkstra's algorithm finds single-source shortest paths in a graph with non-negative edge weights. It keeps tentative distances, repeatedly extracts the unvisited vertex with the smallest distance from a min-priority queue, finalises it, and relaxes its outgoing edges. With a binary heap it runs in O((V + E) log V). It fails with negative edge weights because a vertex that was already finalised could later be reached by a shorter path. Bellman-Ford handles negative weights and detects negative cycles in O(VE).",
+        "follow_up_question": "Can you give a real-world scenario where Graphs matters, and what trade-offs are involved?",
+        "topics_to_review": [
+          "Graphs"
+        ],
+        "method": "heuristic",
+        "latency_ms": 0.46,
+        "warnings": [],
+        "evaluated_at": "2026-11-15T11:34:23+00:00"
+      }
+    },
+    {
+      "question": {
+        "id": "q6",
+        "question": "Give an example of a time you took initiative or showed leadership.",
+        "category": "behavioral",
+        "topic": "Leadership and Initiative",
+        "difficulty": "medium",
+        "skills": [],
+        "rationale": "Behavioral/HR questions appear in almost every placement interview.",
+        "source_ids": [
+          "BEH-004"
+        ],
+        "expected_points": [
+          "Acted without being asked",
+          "The gap or problem you noticed",
+          "Specific actions to drive work or motivate others",
+          "How obstacles were handled",
+          "Measurable outcome"
+        ],
+        "origin": "knowledge_base"
+      },
+      "answer": {
+        "question_id": "q6",
+        "text": "",
+        "skipped": true,
+        "time_taken_s": 60.0,
+        "submitted_at": "2026-11-15T11:34:23+00:00"
+      },
+      "evaluation": {
+        "question_id": "q6",
+        "scores": {
+          "correctness": 1,
+          "relevance": 1,
+          "clarity": 1,
+          "technical_depth": 1
+        },
+        "overall": 1.0,
+        "percentage": 0.0,
+        "rationale": "No answer was given.",
+        "strengths": [],
+        "improvements": [
+          "Attempt every question - even a partial answer earns useful feedback."
+        ],
+        "missing_points": [
+          "Acted without being asked",
+          "The gap or problem you noticed",
+          "Specific actions to drive work or motivate others",
+          "How obstacles were handled",
+          "Measurable outcome"
+        ],
+        "model_answer_outline": "Choose an example where you acted without being asked, such as organising a college event, leading a module of a team project, mentoring juniors or automating a tedious task. Explain the situation and the gap you noticed, the specific actions you took to drive the work or motivate others, how you handled obstacles, and the measurable outcome, such as time saved, number of participants or adoption. Leadership is about influence and ownership, not a title.",
+        "follow_up_question": "",
+        "topics_to_review": [
+          "Leadership and Initiative"
+        ],
+        "method": "skipped",
+        "latency_ms": 0.0,
+        "warnings": [],
+        "evaluated_at": "2026-11-15T11:34:23+00:00"
+      }
+    }
+  ]
+}

@@ -1,0 +1,496 @@
+{
+  "domain": "Machine Learning, Deep Learning, GenAI, Statistics & Data Analysis",
+  "records": [
+    {
+      "id": "ML-001",
+      "question": "Explain the bias-variance trade-off.",
+      "topic": "ML Fundamentals",
+      "skills": ["Machine Learning"],
+      "roles": ["data_scientist", "ml_engineer"],
+      "difficulty": "medium",
+      "category": "technical",
+      "answer": "Bias is error from overly simple assumptions: a high-bias model underfits and performs poorly on both training and test data. Variance is error from sensitivity to the particular training sample: a high-variance model overfits, doing well on training data but poorly on unseen data. Increasing model complexity usually lowers bias but raises variance, so the goal is the complexity that minimises total test error. Reduce variance with more data, regularisation, simpler models or bagging; reduce bias with better features or more expressive models. Compare training and validation error, or plot learning curves, to diagnose which problem you have.",
+      "key_points": [
+        "High bias = underfitting (poor train and test performance)",
+        "High variance = overfitting (good train, poor test)",
+        "Complexity trades bias against variance",
+        "Remedies for each (data, regularisation, features, model choice)",
+        "Diagnose with train vs validation error / learning curves"
+      ],
+      "resource": "Plot training and validation error against polynomial degree on a toy dataset.",
+      "source": "Hastie, Tibshirani & Friedman, The Elements of Statistical Learning, Ch. 7"
+    },
+    {
+      "id": "ML-002",
+      "question": "What is overfitting, and how do L1 and L2 regularisation help prevent it?",
+      "topic": "Regularization",
+      "skills": ["Machine Learning", "scikit-learn"],
+      "roles": ["data_scientist", "ml_engineer"],
+      "difficulty": "medium",
+      "category": "technical",
+      "answer": "Overfitting is when a model learns noise and specifics of the training data, so its training performance is much better than its validation performance. Remedies include more or augmented data, simpler models or fewer features, cross-validation for model selection, early stopping, dropout for neural networks and regularisation. L2 regularisation (ridge) adds the sum of squared weights to the loss, shrinking all weights smoothly. L1 regularisation (lasso) adds the sum of absolute weights and can drive some weights exactly to zero, performing feature selection. Elastic Net combines both; the regularisation strength is tuned with cross-validation.",
+      "key_points": [
+        "Overfitting: train performance >> validation performance",
+        "General remedies: more data, simpler model, early stopping, dropout",
+        "L2 (ridge) penalises squared weights, shrinks smoothly",
+        "L1 (lasso) penalises absolute weights, gives sparsity/feature selection",
+        "Tune regularisation strength with cross-validation"
+      ],
+      "resource": "Fit Ridge and Lasso on the same data and compare coefficients as alpha increases.",
+      "source": "scikit-learn User Guide - Linear Models",
+      "source_url": "https://scikit-learn.org/stable/modules/linear_model.html"
+    },
+    {
+      "id": "ML-003",
+      "question": "Explain precision, recall and F1-score. When is accuracy a misleading metric?",
+      "topic": "Model Evaluation",
+      "skills": ["Machine Learning", "Statistics"],
+      "roles": ["data_scientist", "ml_engineer", "data_analyst"],
+      "difficulty": "easy",
+      "category": "technical",
+      "answer": "Precision = TP / (TP + FP): of the items predicted positive, how many really are positive. Recall = TP / (TP + FN): of the actual positives, how many the model found. F1 is the harmonic mean of precision and recall, useful when you need a balance, especially on imbalanced data. Accuracy is misleading on imbalanced classes: predicting 'not fraud' for every transaction can be 99% accurate yet useless. Choose metrics by the cost of errors: favour recall when missing a positive is costly (disease screening) and precision when false alarms are costly (spam filtering). Moving the decision threshold trades one for the other.",
+      "key_points": [
+        "Precision formula and meaning",
+        "Recall formula and meaning",
+        "F1 = harmonic mean",
+        "Accuracy misleads on imbalanced data (example)",
+        "Choose by cost of FP vs FN; threshold trade-off"
+      ],
+      "resource": "Compute a confusion matrix by hand for a small example, then verify with scikit-learn.",
+      "source": "scikit-learn User Guide - Model evaluation",
+      "source_url": "https://scikit-learn.org/stable/modules/model_evaluation.html"
+    },
+    {
+      "id": "ML-004",
+      "question": "What is cross-validation and why is it used? What is data leakage?",
+      "topic": "Model Evaluation",
+      "skills": ["Machine Learning", "scikit-learn"],
+      "roles": ["data_scientist", "ml_engineer"],
+      "difficulty": "medium",
+      "category": "technical",
+      "answer": "Cross-validation estimates how well a model generalises. In k-fold cross-validation the data is split into k folds; the model is trained on k-1 folds and validated on the remaining fold, repeated k times, and the scores are averaged, giving a more reliable estimate than a single split. Stratified k-fold keeps class proportions, and time-series data needs forward-chaining splits so the model never trains on the future. Data leakage is when information from the validation or test data influences training, for example fitting a scaler on the full dataset; avoid it by fitting preprocessing inside each training fold with a Pipeline and keeping a final untouched test set.",
+      "key_points": [
+        "k-fold procedure and averaging",
+        "More reliable than a single train/test split",
+        "Stratified folds; time-series splits",
+        "Data leakage definition with an example",
+        "Use Pipelines; keep a final hold-out test set"
+      ],
+      "resource": "Wrap preprocessing and a model in a scikit-learn Pipeline and run cross_val_score.",
+      "source": "scikit-learn User Guide - Cross-validation",
+      "source_url": "https://scikit-learn.org/stable/modules/cross_validation.html"
+    },
+    {
+      "id": "ML-005",
+      "question": "How does gradient descent work? What is the effect of the learning rate?",
+      "topic": "Optimization",
+      "skills": ["Machine Learning", "Deep Learning"],
+      "roles": ["data_scientist", "ml_engineer"],
+      "difficulty": "medium",
+      "category": "technical",
+      "answer": "Gradient descent minimises a loss function by repeatedly moving the parameters a small step in the direction of the negative gradient: theta = theta - learning_rate * gradient. Batch gradient descent uses the whole dataset per step (stable but slow), stochastic gradient descent uses one example (noisy but fast) and mini-batch gradient descent uses small batches, the usual choice. If the learning rate is too high the loss oscillates or diverges; if it is too low training converges very slowly or gets stuck. Variants such as momentum, RMSProp and Adam adapt the step size, and feature scaling helps convergence.",
+      "key_points": [
+        "Update rule: move against the gradient",
+        "Batch vs stochastic vs mini-batch",
+        "Learning rate too high diverges, too low is slow",
+        "Optimisers: momentum, RMSProp, Adam",
+        "Feature scaling speeds convergence"
+      ],
+      "resource": "Implement gradient descent for linear regression in NumPy and plot the loss for three learning rates.",
+      "source": "Goodfellow, Bengio & Courville, Deep Learning, Ch. 4 and 8",
+      "source_url": "https://www.deeplearningbook.org/"
+    },
+    {
+      "id": "ML-006",
+      "question": "How does a random forest differ from a single decision tree? How is boosting different from bagging?",
+      "topic": "Ensemble Methods",
+      "skills": ["Machine Learning", "scikit-learn"],
+      "roles": ["data_scientist", "ml_engineer"],
+      "difficulty": "medium",
+      "category": "technical",
+      "answer": "A decision tree splits data on feature thresholds that best reduce impurity (Gini or entropy); it is easy to interpret but prone to overfitting. A random forest trains many trees on bootstrap samples (bagging) and considers a random subset of features at each split, then averages or votes their predictions; this reduces variance and improves generalisation at the cost of interpretability. Boosting methods such as AdaBoost and gradient boosting (XGBoost, LightGBM) train trees sequentially, each one correcting the errors of the previous ones, mainly reducing bias; they are often more accurate but more sensitive to noise and hyperparameters.",
+      "key_points": [
+        "Decision tree: impurity-based splits, interpretable, overfits",
+        "Random forest: bagging + random feature subsets, averaging",
+        "Bagging reduces variance",
+        "Boosting: sequential trees correcting errors, reduces bias",
+        "Trade-offs: accuracy, interpretability, tuning sensitivity"
+      ],
+      "resource": "Compare a decision tree, random forest and gradient boosting on one dataset with cross-validation.",
+      "source": "scikit-learn User Guide - Ensemble methods",
+      "source_url": "https://scikit-learn.org/stable/modules/ensemble.html"
+    },
+    {
+      "id": "ML-007",
+      "question": "How would you handle an imbalanced classification dataset?",
+      "topic": "Imbalanced Data",
+      "skills": ["Machine Learning", "scikit-learn"],
+      "roles": ["data_scientist", "ml_engineer"],
+      "difficulty": "medium",
+      "category": "technical",
+      "answer": "First use suitable evaluation: precision, recall, F1 or PR-AUC instead of accuracy, with stratified splits. Data-level methods include oversampling the minority class (random oversampling or SMOTE), undersampling the majority class, or collecting more minority examples. Algorithm-level methods include class weights or a cost-sensitive loss and tuning the decision threshold on validation data. Ensembles such as balanced random forests can also help. Resampling must be applied only to the training data, after splitting, to avoid leakage into the validation and test sets.",
+      "key_points": [
+        "Use precision/recall/F1/PR-AUC, not accuracy",
+        "Oversampling (SMOTE) or undersampling",
+        "Class weights / cost-sensitive learning",
+        "Threshold tuning",
+        "Resample only the training split"
+      ],
+      "resource": "Train a classifier on an imbalanced dataset with and without class_weight='balanced' and compare recall.",
+      "source": "He & Garcia, Learning from Imbalanced Data, IEEE TKDE (2009)"
+    },
+    {
+      "id": "ML-008",
+      "question": "What is feature scaling? Which algorithms need it and which do not?",
+      "topic": "Feature Engineering",
+      "skills": ["Machine Learning", "scikit-learn"],
+      "roles": ["data_scientist", "ml_engineer", "data_analyst"],
+      "difficulty": "easy",
+      "category": "technical",
+      "answer": "Feature scaling puts features on comparable ranges. Standardisation transforms each feature to zero mean and unit variance; min-max normalisation rescales to a range such as 0 to 1 and is sensitive to outliers. Scaling matters for distance-based and gradient-based models such as k-nearest neighbours, k-means, SVMs, regularised linear or logistic regression, PCA and neural networks, because otherwise features with large ranges dominate. Tree-based models such as decision trees and random forests are largely insensitive to scaling. Fit the scaler on the training data only and apply the same transformation to validation and test data.",
+      "key_points": [
+        "Standardisation vs min-max normalisation",
+        "Needed for distance/gradient-based models (k-NN, SVM, PCA, neural nets)",
+        "Tree-based models do not need it",
+        "Fit on training data only",
+        "Outliers affect min-max scaling"
+      ],
+      "resource": "Train k-NN with and without StandardScaler and compare accuracy.",
+      "source": "scikit-learn User Guide - Preprocessing data",
+      "source_url": "https://scikit-learn.org/stable/modules/preprocessing.html"
+    },
+    {
+      "id": "ML-009",
+      "question": "What is the difference between supervised and unsupervised learning? Give examples.",
+      "topic": "ML Fundamentals",
+      "skills": ["Machine Learning"],
+      "roles": ["data_scientist", "ml_engineer", "data_analyst"],
+      "difficulty": "easy",
+      "category": "technical",
+      "answer": "Supervised learning learns a mapping from inputs to known labels: classification predicts categories, such as spam or not spam, and regression predicts numbers, such as house prices. Unsupervised learning finds structure in unlabelled data: clustering (k-means, DBSCAN) groups similar items, dimensionality reduction (PCA) compresses features and anomaly detection finds unusual points. Semi-supervised learning combines a few labels with many unlabelled examples, and reinforcement learning learns actions from rewards. The choice depends on whether labelled data exists and on the question being asked.",
+      "key_points": [
+        "Supervised: labelled data, classification and regression",
+        "Unsupervised: unlabelled data, clustering, dimensionality reduction",
+        "Concrete examples of each",
+        "Semi-supervised and reinforcement learning",
+        "Choice depends on labels and the problem"
+      ],
+      "resource": "Classify five problems from your own projects as supervised or unsupervised.",
+      "source": "Hastie, Tibshirani & Friedman, The Elements of Statistical Learning, Ch. 1 and 14"
+    },
+    {
+      "id": "ML-010",
+      "question": "How does k-means clustering work, and how do you choose the value of k?",
+      "topic": "Clustering",
+      "skills": ["Machine Learning", "scikit-learn"],
+      "roles": ["data_scientist", "ml_engineer", "data_analyst"],
+      "difficulty": "medium",
+      "category": "technical",
+      "answer": "k-means chooses k initial centroids (k-means++ spreads them out), assigns each point to its nearest centroid, recomputes each centroid as the mean of its assigned points, and repeats until assignments stop changing; it minimises the within-cluster sum of squared distances. Choose k with the elbow method (plot inertia against k), silhouette scores or domain knowledge. Its limitations are that it assumes roughly spherical, similarly sized clusters, is sensitive to feature scaling, outliers and initialisation (so it is run several times), and needs k in advance.",
+      "key_points": [
+        "Assign to nearest centroid, recompute means, repeat",
+        "Minimises within-cluster squared distance",
+        "k-means++ initialisation",
+        "Choose k: elbow method, silhouette score",
+        "Limitations: spherical clusters, scaling, outliers"
+      ],
+      "resource": "Cluster a customer dataset with k-means and justify k with an elbow and silhouette plot.",
+      "source": "scikit-learn User Guide - Clustering",
+      "source_url": "https://scikit-learn.org/stable/modules/clustering.html"
+    },
+    {
+      "id": "DL-001",
+      "question": "Explain how backpropagation trains a neural network. What are vanishing and exploding gradients?",
+      "topic": "Neural Networks",
+      "skills": ["Deep Learning", "PyTorch", "TensorFlow"],
+      "roles": ["ml_engineer", "data_scientist"],
+      "difficulty": "hard",
+      "category": "technical",
+      "answer": "Training has a forward pass that computes predictions and the loss, and a backward pass that computes the gradient of the loss with respect to every weight using the chain rule, propagating error signals layer by layer from the output back to the input. An optimiser such as SGD or Adam then updates the weights. In deep networks, gradients can shrink towards zero as they flow back (vanishing gradients), especially with saturating activations like sigmoid, so early layers learn very slowly; ReLU activations, careful initialisation, normalisation layers and residual connections help. Exploding gradients are controlled with gradient clipping and proper initialisation.",
+      "key_points": [
+        "Forward pass computes loss; backward pass computes gradients",
+        "Chain rule applied layer by layer",
+        "Optimiser updates the weights",
+        "Vanishing gradients and remedies (ReLU, init, normalisation, residuals)",
+        "Exploding gradients and gradient clipping"
+      ],
+      "resource": "Derive backprop for a two-layer network on paper, then check with autograd in PyTorch.",
+      "source": "Goodfellow, Bengio & Courville, Deep Learning, Ch. 6",
+      "source_url": "https://www.deeplearningbook.org/"
+    },
+    {
+      "id": "DL-002",
+      "question": "How does a convolutional neural network work, and why is it suited to images?",
+      "topic": "Computer Vision",
+      "skills": ["Deep Learning", "Computer Vision", "PyTorch", "TensorFlow"],
+      "roles": ["ml_engineer", "data_scientist"],
+      "difficulty": "medium",
+      "category": "technical",
+      "answer": "A CNN applies small learnable filters (kernels) that slide over the input to produce feature maps. Weight sharing and local connectivity make it far more parameter-efficient than fully connected layers for images and let the same feature detector work anywhere in the image. Early layers detect edges and textures, deeper layers detect parts and objects. Pooling layers such as max pooling downsample feature maps, and fully connected or global pooling layers produce the final prediction. Key hyperparameters are kernel size, stride, padding and the number of filters. Transfer learning from pretrained CNNs is common when data is limited.",
+      "key_points": [
+        "Convolution filters produce feature maps",
+        "Weight sharing and local connectivity reduce parameters",
+        "Hierarchy: edges -> textures -> parts -> objects",
+        "Pooling and final classification layers",
+        "Transfer learning with pretrained models"
+      ],
+      "resource": "Fine-tune a pretrained ResNet on a small image dataset and report accuracy.",
+      "source": "Goodfellow, Bengio & Courville, Deep Learning, Ch. 9",
+      "source_url": "https://www.deeplearningbook.org/"
+    },
+    {
+      "id": "DL-003",
+      "question": "Explain the transformer architecture and the self-attention mechanism.",
+      "topic": "NLP and Transformers",
+      "skills": ["Deep Learning", "NLP", "LLMs"],
+      "roles": ["ml_engineer", "data_scientist"],
+      "difficulty": "hard",
+      "category": "technical",
+      "answer": "Transformers process sequences with self-attention instead of recurrence. Each token is projected into query, key and value vectors; attention weights are softmax(QK^T / sqrt(d_k)), and each output is a weighted sum of the values, so every token can attend directly to every other token, capturing long-range dependencies and allowing parallel training. Multi-head attention learns several kinds of relationships at once, and positional encodings add word-order information. Encoder-only models such as BERT suit understanding tasks, while decoder-only GPT-style models generate text. The cost of self-attention grows quadratically with sequence length.",
+      "key_points": [
+        "Self-attention replaces recurrence",
+        "Query, key, value and scaled dot-product attention",
+        "Multi-head attention and positional encodings",
+        "Parallel training and long-range dependencies",
+        "Encoder (BERT) vs decoder (GPT) models; quadratic cost"
+      ],
+      "resource": "Implement scaled dot-product attention in NumPy for a 4-token example.",
+      "source": "Vaswani et al., Attention Is All You Need (NeurIPS 2017)",
+      "source_url": "https://arxiv.org/abs/1706.03762"
+    },
+    {
+      "id": "DL-004",
+      "question": "Explain dropout and batch normalisation. How do they behave differently at training and inference time?",
+      "topic": "Neural Networks",
+      "skills": ["Deep Learning", "PyTorch", "TensorFlow"],
+      "roles": ["ml_engineer", "data_scientist"],
+      "difficulty": "medium",
+      "category": "technical",
+      "answer": "Dropout randomly sets a fraction of activations to zero during training, which stops units from co-adapting and acts as a regulariser; at inference all units are used, with scaling arranged so expected activations match training. Batch normalisation normalises a layer's inputs using the mini-batch mean and variance and then applies a learnable scale and shift; it stabilises and speeds up training and allows higher learning rates. At inference, batch norm uses running averages of the statistics collected during training, which is why switching the model to evaluation mode matters. Layer normalisation, used in transformers, normalises across features instead of across the batch.",
+      "key_points": [
+        "Dropout zeroes random activations during training (regularisation)",
+        "Dropout is off at inference",
+        "Batch norm normalises with batch statistics plus learnable scale/shift",
+        "Batch norm uses running statistics at inference (eval mode)",
+        "Layer norm alternative in transformers"
+      ],
+      "resource": "Show the difference between model.train() and model.eval() outputs in PyTorch for a model with dropout.",
+      "source": "Goodfellow, Bengio & Courville, Deep Learning, Ch. 7-8",
+      "source_url": "https://www.deeplearningbook.org/"
+    },
+    {
+      "id": "GENAI-001",
+      "question": "What is Retrieval-Augmented Generation (RAG) and why is it used with LLMs?",
+      "topic": "Generative AI",
+      "skills": ["RAG", "LLMs", "NLP", "Generative AI"],
+      "roles": ["ml_engineer", "data_scientist"],
+      "difficulty": "medium",
+      "category": "technical",
+      "answer": "Retrieval-Augmented Generation combines a retriever with a generator. Documents are split into chunks, embedded and stored in a vector index. At query time the question is embedded, the top-k most similar chunks are retrieved, often combined with keyword search such as BM25 and a reranker, and they are inserted into the prompt so the LLM answers grounded in that context. RAG reduces hallucination, keeps knowledge current without retraining and enables citations. Key design choices are chunk size, the embedding model, top-k, hybrid search, and evaluating retrieval quality separately from answer quality.",
+      "key_points": [
+        "Retriever + generator",
+        "Chunking, embeddings and a vector index",
+        "Retrieved chunks are added to the prompt as context",
+        "Benefits: less hallucination, fresh knowledge, citations",
+        "Design choices and separate evaluation of retrieval"
+      ],
+      "resource": "Build a small RAG demo over your course notes and test whether answers cite the right chunk.",
+      "source": "Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (NeurIPS 2020)",
+      "source_url": "https://arxiv.org/abs/2005.11401"
+    },
+    {
+      "id": "GENAI-002",
+      "question": "What prompt engineering techniques do you know, and how would you make LLM output reliable in an application?",
+      "topic": "Generative AI",
+      "skills": ["Prompt Engineering", "LLMs", "Generative AI"],
+      "roles": ["ml_engineer", "data_scientist"],
+      "difficulty": "medium",
+      "category": "technical",
+      "answer": "Core techniques are clear role and task instructions, delimiters that separate instructions from data, few-shot examples, asking for step-by-step reasoning on complex tasks, and specifying the exact output format, such as a JSON schema. For reliability in an application, use a low temperature for deterministic tasks, validate outputs against a schema and retry with the error message, ground answers with retrieved context, compute critical numbers in code rather than trusting the model, and defend against prompt injection by treating user content as data. Evaluate prompts empirically on a fixed test set with metrics such as format validity and agreement with human ratings.",
+      "key_points": [
+        "Role, task, delimiters and output format",
+        "Few-shot examples and step-by-step reasoning",
+        "Schema validation with retries",
+        "Grounding with RAG; prompt-injection defences",
+        "Empirical evaluation on a fixed test set"
+      ],
+      "resource": "Compare a one-line prompt and a structured prompt on 10 inputs and measure JSON validity.",
+      "source": "Schulhoff et al., The Prompt Report: A Systematic Survey of Prompting Techniques (2024)",
+      "source_url": "https://arxiv.org/abs/2406.06608"
+    },
+    {
+      "id": "STAT-001",
+      "question": "What is a p-value? How do you interpret it in a hypothesis test?",
+      "topic": "Hypothesis Testing",
+      "skills": ["Statistics"],
+      "roles": ["data_analyst", "data_scientist"],
+      "difficulty": "medium",
+      "category": "technical",
+      "answer": "A hypothesis test starts from a null hypothesis, for example that there is no difference between two groups. The p-value is the probability of observing data at least as extreme as what was observed, assuming the null hypothesis is true. If the p-value is below the chosen significance level alpha (often 0.05) we reject the null hypothesis. A p-value is not the probability that the null hypothesis is true, and statistical significance does not imply practical importance, so effect sizes and confidence intervals should also be reported. A Type I error is a false positive (rate alpha); a Type II error is a false negative and relates to the test's power.",
+      "key_points": [
+        "Null and alternative hypotheses",
+        "Correct definition of the p-value",
+        "Compare with significance level alpha",
+        "Common misinterpretations; significance vs practical importance",
+        "Type I and Type II errors, power"
+      ],
+      "resource": "Run a two-sample t-test in Python on a small dataset and interpret every number in the output.",
+      "source": "Wasserman, All of Statistics, Ch. 10"
+    },
+    {
+      "id": "STAT-002",
+      "question": "How would you design and analyse an A/B test?",
+      "topic": "Experimentation",
+      "skills": ["Statistics", "Data Analysis"],
+      "roles": ["data_analyst", "data_scientist"],
+      "difficulty": "medium",
+      "category": "technical",
+      "answer": "Define one primary metric, such as conversion rate, and a clear hypothesis, then randomly assign users to control (A) and treatment (B) so the groups are comparable. Compute the required sample size in advance from the baseline rate, minimum detectable effect, significance level and power, and run the test for the planned duration, covering full weekly cycles, without stopping early when results look good. Analyse with an appropriate test, such as a two-proportion z-test, check guardrail metrics and sample-ratio mismatch, and report the effect size with a confidence interval rather than only a p-value.",
+      "key_points": [
+        "Primary metric and hypothesis",
+        "Random assignment to control and treatment",
+        "Sample size from baseline, MDE, alpha and power",
+        "Avoid peeking/stopping early; full weekly cycles",
+        "Analyse with the right test; report effect size and CI"
+      ],
+      "resource": "Use an online sample-size calculator for a 10% baseline and 1% MDE, then explain the result.",
+      "source": "Kohavi, Tang & Xu, Trustworthy Online Controlled Experiments (2020)"
+    },
+    {
+      "id": "STAT-003",
+      "question": "When would you use the median instead of the mean? How do you detect outliers?",
+      "topic": "Descriptive Statistics",
+      "skills": ["Statistics", "Data Analysis"],
+      "roles": ["data_analyst", "data_scientist"],
+      "difficulty": "easy",
+      "category": "technical",
+      "answer": "The mean is the arithmetic average and is pulled by outliers and skew; the median is the middle value and is robust to them. For skewed data such as incomes or house prices the median better represents a typical value, while the mean suits roughly symmetric data. Outliers can be detected with box plots and the IQR rule (values below Q1 - 1.5 x IQR or above Q3 + 1.5 x IQR) or with z-scores. Before removing an outlier, check whether it is an error or a genuine extreme value; options include correcting, capping, transforming (for example with a log) or using robust methods.",
+      "key_points": [
+        "Mean is sensitive to outliers; median is robust",
+        "Use median for skewed data (income example)",
+        "IQR rule and box plots",
+        "Z-scores",
+        "Investigate before removing; cap or transform"
+      ],
+      "resource": "Compute mean, median and IQR outliers for a salary column in pandas.",
+      "source": "Wasserman, All of Statistics, Ch. 7"
+    },
+    {
+      "id": "STAT-004",
+      "question": "Explain the difference between correlation and causation with an example.",
+      "topic": "Descriptive Statistics",
+      "skills": ["Statistics", "Data Analysis"],
+      "roles": ["data_analyst", "data_scientist", "ml_engineer"],
+      "difficulty": "easy",
+      "category": "technical",
+      "answer": "Correlation measures how strongly two variables move together, using Pearson for linear relationships or Spearman for monotonic ranked relationships, and ranges from -1 to 1. Correlation does not imply causation: a third, confounding variable can drive both (ice-cream sales and drowning incidents both rise in summer because of hot weather), the direction may be reversed, or the pattern may be coincidence. Establishing causation needs randomised controlled experiments such as A/B tests, or careful causal-inference methods on observational data that account for confounders.",
+      "key_points": [
+        "Correlation measures association (-1 to 1)",
+        "Pearson vs Spearman",
+        "Confounding variable example",
+        "Reverse causation and coincidence",
+        "Randomised experiments establish causation"
+      ],
+      "resource": "Find a spurious correlation in a public dataset and identify the likely confounder.",
+      "source": "Pearl & Mackenzie, The Book of Why (2018)"
+    },
+    {
+      "id": "DA-001",
+      "question": "How do you handle missing values in a dataset?",
+      "topic": "Data Cleaning",
+      "skills": ["Pandas", "Data Analysis", "Python"],
+      "roles": ["data_analyst", "data_scientist", "ml_engineer"],
+      "difficulty": "easy",
+      "category": "technical",
+      "answer": "First quantify missingness per column and understand why values are missing (completely at random, at random or not at random), because that determines which approaches are safe. Options are dropping rows or columns when missingness is small or a column is mostly empty; imputing numeric values with the mean or median (the median is robust to outliers) and categorical values with the mode or an 'Unknown' category; model-based imputation such as k-NN or iterative imputation; and adding a missing-indicator feature. In pandas, isna() inspects missing values and dropna() or fillna() handles them. When modelling, fit the imputation on training data only.",
+      "key_points": [
+        "Quantify missingness and understand the mechanism",
+        "Drop rows/columns when appropriate",
+        "Mean/median/mode imputation",
+        "Model-based imputation and missing indicators",
+        "pandas isna/dropna/fillna; fit on training data only"
+      ],
+      "resource": "Clean a messy CSV in pandas and document each decision you made about missing values.",
+      "source": "pandas User Guide - Working with missing data",
+      "source_url": "https://pandas.pydata.org/docs/user_guide/missing_data.html"
+    },
+    {
+      "id": "DA-002",
+      "question": "How do you combine and aggregate DataFrames in pandas? Explain merge, concat and groupby.",
+      "topic": "Pandas",
+      "skills": ["Pandas", "Python", "Data Analysis"],
+      "roles": ["data_analyst", "data_scientist", "ml_engineer"],
+      "difficulty": "medium",
+      "category": "technical",
+      "answer": "pd.merge combines DataFrames on key columns like a SQL join, with how='inner', 'left', 'right' or 'outer'; DataFrame.join is a convenience for joining on the index; pd.concat stacks DataFrames vertically (axis=0) or side by side (axis=1). For aggregation, groupby splits the data into groups, applies functions and combines the results, for example df.groupby('city')['sales'].agg(['sum', 'mean']). Before merging, check for duplicate keys, because they multiply rows; the validate argument (for example 'many_to_one') and indicator=True help audit merges.",
+      "key_points": [
+        "merge = SQL-style join with how=",
+        "join on index; concat stacks along an axis",
+        "groupby split-apply-combine with agg",
+        "Duplicate keys multiply rows",
+        "validate= and indicator= for auditing merges"
+      ],
+      "resource": "Recreate three SQL queries (join, group by, having) in pandas.",
+      "source": "pandas User Guide - Merge, join, concatenate and compare",
+      "source_url": "https://pandas.pydata.org/docs/user_guide/merging.html"
+    },
+    {
+      "id": "DA-003",
+      "question": "What are SQL window functions? Give examples of when you would use them.",
+      "topic": "SQL Window Functions",
+      "skills": ["SQL", "Data Analysis"],
+      "roles": ["data_analyst", "data_scientist", "backend_developer"],
+      "difficulty": "medium",
+      "category": "technical",
+      "answer": "Window functions compute a value for each row over a related set of rows, the window, without collapsing rows the way GROUP BY does. The syntax is FUNCTION() OVER (PARTITION BY ... ORDER BY ...). Examples: ROW_NUMBER, RANK and DENSE_RANK for ranking within groups, such as the top three products per category; running totals with SUM(amount) OVER (ORDER BY order_date); LAG and LEAD to compare a row with the previous or next one, such as month-over-month growth; and moving averages with a frame like ROWS BETWEEN 6 PRECEDING AND CURRENT ROW.",
+      "key_points": [
+        "Computed per row over a window; rows are not collapsed",
+        "OVER (PARTITION BY ... ORDER BY ...)",
+        "Ranking: ROW_NUMBER, RANK, DENSE_RANK",
+        "Running totals and moving averages",
+        "LAG/LEAD for period-over-period comparison"
+      ],
+      "resource": "Write queries for top-3 per group, running total and month-over-month growth.",
+      "source": "PostgreSQL Documentation - Window Functions",
+      "source_url": "https://www.postgresql.org/docs/current/tutorial-window.html"
+    },
+    {
+      "id": "DA-004",
+      "question": "How do you choose the right chart for your data, and what makes a good dashboard?",
+      "topic": "Data Visualization",
+      "skills": ["Data Visualization", "Power BI", "Tableau", "Excel"],
+      "roles": ["data_analyst", "data_scientist"],
+      "difficulty": "easy",
+      "category": "technical",
+      "answer": "Choose the chart from the question being asked: line charts for trends over time, bar charts for comparing categories, histograms or box plots for distributions, scatter plots for the relationship between two numeric variables, and stacked bars (or, sparingly, pie charts with few categories) for part-to-whole. A good dashboard starts from its audience's key decisions, shows a few headline KPIs first, uses consistent scales and colours, labels axes and units clearly, avoids clutter and 3D effects, and offers filters to drill down into detail.",
+      "key_points": [
+        "Chart choice follows the question",
+        "Line for trends, bar for comparison, histogram/box for distribution, scatter for relationships",
+        "Dashboard designed around audience decisions and KPIs",
+        "Clear labels, consistent scales and colours",
+        "Avoid clutter; allow drill-down"
+      ],
+      "resource": "Redesign one cluttered chart from a past assignment following these rules.",
+      "source": "Knaflic, Storytelling with Data (2015)"
+    },
+    {
+      "id": "DA-005",
+      "question": "Walk me through how you would perform exploratory data analysis on a new dataset.",
+      "topic": "Exploratory Data Analysis",
+      "skills": ["Data Analysis", "Pandas", "Data Visualization", "Statistics"],
+      "roles": ["data_analyst", "data_scientist", "ml_engineer"],
+      "difficulty": "medium",
+      "category": "technical",
+      "answer": "Start from the business question and understand what each column means. Check the shape, data types, duplicates, missing values and impossible values. Compute summary statistics and look at distributions with histograms and box plots, then relationships with correlations, scatter plots and group-wise comparisons. Look for outliers, skew, class imbalance and data-quality problems, and document assumptions and cleaning steps. Finish with the key insights, hypotheses to test and features worth engineering for modelling.",
+      "key_points": [
+        "Start from the business question and data dictionary",
+        "Data quality checks: types, duplicates, missing, invalid values",
+        "Univariate distributions and summary statistics",
+        "Bivariate relationships and group comparisons",
+        "Document findings, hypotheses and next steps"
+      ],
+      "resource": "Do a 1-hour EDA on a public dataset and summarise five insights in a short notebook.",
+      "source": "Tukey, Exploratory Data Analysis (1977); pandas User Guide"
+    }
+  ]
+}

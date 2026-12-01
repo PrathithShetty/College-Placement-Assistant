@@ -1,0 +1,535 @@
+{
+  "domain": "Programming Languages, Web Development, APIs, System Design, Security & Testing",
+  "records": [
+    {
+      "id": "PY-001",
+      "question": "What is the difference between a list and a tuple in Python? When would you use each?",
+      "topic": "Python Fundamentals",
+      "skills": ["Python"],
+      "roles": ["software_engineer", "backend_developer", "data_scientist", "data_analyst", "ml_engineer"],
+      "difficulty": "easy",
+      "category": "technical",
+      "answer": "Lists are mutable: elements can be appended, removed and changed. Tuples are immutable once created. Because they are immutable, tuples whose elements are hashable can be used as dictionary keys or set members, and they signal fixed-structure data such as coordinates or database rows. Tuples are slightly more memory-efficient and faster to create. Use a list for a collection that changes over time, and a tuple for a fixed group of values or to return several values from a function.",
+      "key_points": [
+        "Lists are mutable, tuples are immutable",
+        "Tuples can be dictionary keys / set members (if elements are hashable)",
+        "Tuples are lighter and faster to create",
+        "Lists for changing collections",
+        "Tuples for fixed records or multiple return values"
+      ],
+      "resource": "Review Python's built-in data structures and practise dict/set/tuple idioms.",
+      "source": "Python Documentation - Data Structures",
+      "source_url": "https://docs.python.org/3/tutorial/datastructures.html"
+    },
+    {
+      "id": "PY-002",
+      "question": "What is the Global Interpreter Lock (GIL) in Python and how does it affect multithreading?",
+      "topic": "Python Concurrency",
+      "skills": ["Python"],
+      "roles": ["backend_developer", "software_engineer", "ml_engineer", "data_scientist"],
+      "difficulty": "hard",
+      "category": "technical",
+      "answer": "In CPython, the Global Interpreter Lock allows only one thread to execute Python bytecode at a time, which simplifies memory management based on reference counting. As a result, threads do not speed up CPU-bound pure-Python code, but they still help with I/O-bound work because the GIL is released while waiting for I/O. For CPU-bound parallelism use multiprocessing (separate processes with their own interpreters) or libraries such as NumPy that release the GIL inside native code; asyncio suits many concurrent I/O tasks. CPython 3.13 and later also offer an optional free-threaded build without the GIL (PEP 703).",
+      "key_points": [
+        "Only one thread runs Python bytecode at a time in CPython",
+        "Threads do not speed up CPU-bound Python code",
+        "Threads still help I/O-bound work (GIL released during I/O)",
+        "Use multiprocessing or native libraries for CPU-bound work",
+        "asyncio for many concurrent I/O tasks"
+      ],
+      "resource": "Time a CPU-bound function with threading vs multiprocessing and explain the difference.",
+      "source": "Python Documentation - Glossary: global interpreter lock",
+      "source_url": "https://docs.python.org/3/glossary.html#term-global-interpreter-lock"
+    },
+    {
+      "id": "PY-003",
+      "question": "What are decorators in Python? Give an example of where you would use one.",
+      "topic": "Python Advanced",
+      "skills": ["Python", "Flask", "FastAPI"],
+      "roles": ["backend_developer", "software_engineer", "ml_engineer"],
+      "difficulty": "medium",
+      "category": "technical",
+      "answer": "A decorator is a callable that takes a function (or class) and returns a new callable that usually wraps the original, adding behaviour before or after it without changing its code. The @decorator syntax is shorthand for func = decorator(func). Common uses are logging, timing, caching (functools.lru_cache), access control and input validation, and frameworks use them for routing, such as @app.route in Flask or @app.get in FastAPI. Inside the wrapper, functools.wraps preserves the original function's name and docstring. Decorators work because functions are first-class objects and closures capture the wrapped function.",
+      "key_points": [
+        "Function that takes a function and returns a wrapped function",
+        "@decorator is shorthand for func = decorator(func)",
+        "Uses: logging, timing, caching, auth, routing",
+        "functools.wraps preserves metadata",
+        "Relies on first-class functions and closures"
+      ],
+      "resource": "Write a @timer decorator and a @retry(n) decorator that takes arguments.",
+      "source": "PEP 318 - Decorators for Functions and Methods",
+      "source_url": "https://peps.python.org/pep-0318/"
+    },
+    {
+      "id": "PY-004",
+      "question": "What are generators in Python and why are they memory-efficient?",
+      "topic": "Python Advanced",
+      "skills": ["Python"],
+      "roles": ["backend_developer", "software_engineer", "data_scientist", "ml_engineer", "data_analyst"],
+      "difficulty": "medium",
+      "category": "technical",
+      "answer": "A generator is a function that uses yield to produce values lazily, one at a time, pausing its state between calls. Calling it returns an iterator, and values are computed only when requested, so memory use stays constant even for very large or infinite sequences, for example reading a large log file line by line or streaming batches of training data. Generator expressions such as (x * x for x in data) are the lazy counterpart of list comprehensions. The trade-off is that a generator can be iterated only once and does not support indexing or len().",
+      "key_points": [
+        "Uses yield to produce values lazily",
+        "Returns an iterator; state is paused between values",
+        "Constant memory for large or infinite sequences",
+        "Generator expressions vs list comprehensions",
+        "Single pass only, no indexing"
+      ],
+      "resource": "Rewrite a function that builds a big list into a generator and measure memory use.",
+      "source": "Python Documentation - Functional Programming HOWTO (Generators)",
+      "source_url": "https://docs.python.org/3/howto/functional.html"
+    },
+    {
+      "id": "PY-005",
+      "question": "What is the difference between a shallow copy and a deep copy in Python?",
+      "topic": "Python Fundamentals",
+      "skills": ["Python"],
+      "roles": ["software_engineer", "backend_developer", "data_scientist", "data_analyst", "ml_engineer"],
+      "difficulty": "medium",
+      "category": "technical",
+      "answer": "Assignment only creates another reference to the same object. A shallow copy (copy.copy, list.copy() or slicing) creates a new outer object, but its elements are still references to the same inner objects, so changing a nested list through one copy affects the other. A deep copy (copy.deepcopy) recursively copies nested objects, making the copy fully independent at a higher cost in time and memory. This matters for nested lists and dictionaries. A related pitfall is a mutable default argument such as def f(items=[]), which is shared across calls.",
+      "key_points": [
+        "Assignment copies the reference, not the object",
+        "Shallow copy: new outer object, shared inner objects",
+        "Deep copy: recursively independent copy",
+        "Matters for nested lists/dicts",
+        "Mutable default argument pitfall"
+      ],
+      "resource": "Predict and then verify the output of shallow vs deep copy on a nested list.",
+      "source": "Python Documentation - copy module",
+      "source_url": "https://docs.python.org/3/library/copy.html"
+    },
+    {
+      "id": "JAVA-001",
+      "question": "What is the difference between the JDK, JRE and JVM?",
+      "topic": "Java Fundamentals",
+      "skills": ["Java"],
+      "roles": ["software_engineer", "backend_developer"],
+      "difficulty": "easy",
+      "category": "technical",
+      "answer": "The JVM (Java Virtual Machine) executes compiled bytecode from .class files; it provides platform independence, memory management and garbage collection, and its JIT compiler turns frequently executed bytecode into native code. The JRE (Java Runtime Environment) is the JVM plus the standard class libraries needed to run Java programs. The JDK (Java Development Kit) adds development tools such as the javac compiler, debugger and jar tool. 'Write once, run anywhere' works because the same bytecode runs on any platform that has a JVM.",
+      "key_points": [
+        "JVM runs bytecode, manages memory and garbage collection",
+        "JIT compiles hot bytecode to native code",
+        "JRE = JVM + standard libraries",
+        "JDK = JRE + compiler and tools",
+        "Bytecode gives platform independence"
+      ],
+      "resource": "Compile a class with javac, inspect the bytecode with javap -c, then run it with java.",
+      "source": "Oracle, The Java Tutorials - About the Java Technology",
+      "source_url": "https://docs.oracle.com/javase/tutorial/getStarted/intro/definition.html"
+    },
+    {
+      "id": "JAVA-002",
+      "question": "How does a HashMap work internally in Java?",
+      "topic": "Java Collections",
+      "skills": ["Java", "Data Structures"],
+      "roles": ["software_engineer", "backend_developer"],
+      "difficulty": "hard",
+      "category": "technical",
+      "answer": "A Java HashMap stores entries in an array of buckets. The key's hashCode() is spread and mapped to a bucket index; colliding entries in a bucket form a linked list, and since Java 8 a bucket is converted into a balanced red-black tree when it holds more than eight entries (and the table is large enough), improving worst-case lookups from O(n) to O(log n). When the number of entries exceeds capacity times the load factor (0.75 by default), the table doubles and entries are redistributed. Keys must implement equals() and hashCode() consistently. HashMap is not thread-safe; ConcurrentHashMap is used for concurrent access.",
+      "key_points": [
+        "Array of buckets indexed by the key's hash",
+        "Collisions form linked lists, treeified after a threshold (Java 8+)",
+        "Resizes when size exceeds capacity x load factor (0.75)",
+        "equals() and hashCode() must be consistent",
+        "Not thread-safe; use ConcurrentHashMap"
+      ],
+      "resource": "Explain what goes wrong if a key class overrides equals() but not hashCode().",
+      "source": "Java SE API Documentation - HashMap",
+      "source_url": "https://docs.oracle.com/javase/8/docs/api/java/util/HashMap.html"
+    },
+    {
+      "id": "JAVA-003",
+      "question": "Why are Strings immutable in Java? When should you use StringBuilder?",
+      "topic": "Java Fundamentals",
+      "skills": ["Java"],
+      "roles": ["software_engineer", "backend_developer"],
+      "difficulty": "medium",
+      "category": "technical",
+      "answer": "Java Strings are immutable: methods such as concat or replace return new String objects. This allows string literals to be shared safely in the string pool, makes Strings inherently thread-safe, lets their hash codes be cached so they work efficiently as HashMap keys, and protects security-sensitive values such as file paths or class names from being changed after validation. The downside is that repeated concatenation in a loop creates many temporary objects; use StringBuilder (or the synchronised StringBuffer when needed) to build strings efficiently.",
+      "key_points": [
+        "Operations return new String objects",
+        "Enables the string pool",
+        "Thread-safe and hash code can be cached",
+        "Security: values cannot change after validation",
+        "Use StringBuilder for repeated concatenation"
+      ],
+      "resource": "Benchmark string concatenation in a loop with + vs StringBuilder.",
+      "source": "Java SE API Documentation - String",
+      "source_url": "https://docs.oracle.com/javase/8/docs/api/java/lang/String.html"
+    },
+    {
+      "id": "JAVA-004",
+      "question": "What is the difference between checked and unchecked exceptions in Java?",
+      "topic": "Exception Handling",
+      "skills": ["Java"],
+      "roles": ["software_engineer", "backend_developer"],
+      "difficulty": "easy",
+      "category": "technical",
+      "answer": "Checked exceptions are subclasses of Exception that are not RuntimeExceptions, such as IOException and SQLException. The compiler forces you to catch them or declare them with throws, and they represent recoverable conditions outside the program's control. Unchecked exceptions are RuntimeException and its subclasses, such as NullPointerException, IllegalArgumentException and ArrayIndexOutOfBoundsException; they are not checked at compile time and usually indicate programming bugs. Errors such as OutOfMemoryError are serious problems that applications normally should not catch. try-with-resources closes resources safely.",
+      "key_points": [
+        "Checked: must be caught or declared (compile-time)",
+        "Examples: IOException, SQLException",
+        "Unchecked: RuntimeException subclasses, often bugs",
+        "Errors are not meant to be caught",
+        "try-with-resources for safe cleanup"
+      ],
+      "resource": "Write a file-reading method with try-with-resources and a custom checked exception.",
+      "source": "Oracle, The Java Tutorials - Exceptions",
+      "source_url": "https://docs.oracle.com/javase/tutorial/essential/exceptions/runtime.html"
+    },
+    {
+      "id": "JS-001",
+      "question": "What is a closure in JavaScript? Give a practical example.",
+      "topic": "JavaScript Fundamentals",
+      "skills": ["JavaScript"],
+      "roles": ["frontend_developer", "full_stack_developer", "backend_developer"],
+      "difficulty": "medium",
+      "category": "technical",
+      "answer": "A closure is a function together with references to the variables of the scope in which it was created, so it can still access those variables after the outer function has returned. For example, function counter() { let count = 0; return () => ++count; } returns a function that keeps its own private count. Closures enable data privacy, function factories, memoisation, and event handlers or callbacks that remember state. A classic pitfall is using var in a loop with asynchronous callbacks, where every callback sees the final value; let creates a fresh binding for each iteration.",
+      "key_points": [
+        "Function keeps access to its creation scope's variables",
+        "Works after the outer function returns",
+        "Concrete example such as a counter or function factory",
+        "Uses: data privacy, memoisation, callbacks",
+        "var-in-loop pitfall vs let"
+      ],
+      "resource": "Implement once(fn) and a memoize(fn) helper using closures.",
+      "source": "MDN Web Docs - Closures"
+    },
+    {
+      "id": "JS-002",
+      "question": "Explain the JavaScript event loop. Why does a Promise callback run before setTimeout(fn, 0)?",
+      "topic": "JavaScript Async",
+      "skills": ["JavaScript", "Node.js"],
+      "roles": ["frontend_developer", "full_stack_developer", "backend_developer"],
+      "difficulty": "hard",
+      "category": "technical",
+      "answer": "JavaScript runs on a single thread with one call stack. Asynchronous work such as timers, network requests and I/O is handled by the browser or Node.js runtime, and when it completes its callback is queued. The event loop takes the next task from the task (macrotask) queue only when the call stack is empty, and after each task it drains the entire microtask queue (Promise callbacks, queueMicrotask) before rendering or taking another task. That is why Promise.then callbacks run before a setTimeout(fn, 0) callback. Long synchronous code blocks the loop and freezes the UI, so heavy work is split up or moved to Web Workers.",
+      "key_points": [
+        "Single thread with one call stack",
+        "Runtime APIs handle async work and queue callbacks",
+        "Task (macrotask) queue vs microtask queue",
+        "Microtasks (Promises) drain before the next task",
+        "Blocking code freezes the UI; use Web Workers or chunking"
+      ],
+      "resource": "Predict the console output order of a snippet mixing setTimeout, Promise.then and synchronous logs.",
+      "source": "MDN Web Docs - JavaScript execution model"
+    },
+    {
+      "id": "JS-003",
+      "question": "What is the difference between var, let and const in JavaScript?",
+      "topic": "JavaScript Fundamentals",
+      "skills": ["JavaScript"],
+      "roles": ["frontend_developer", "full_stack_developer"],
+      "difficulty": "easy",
+      "category": "technical",
+      "answer": "var is function-scoped, hoisted and initialised to undefined, and can be redeclared, which can cause subtle bugs. let and const are block-scoped; they are hoisted but remain in the temporal dead zone until their declaration, so using them earlier throws a ReferenceError. let can be reassigned; const cannot be reassigned, although a const object or array can still be mutated. Modern code uses const by default and let when reassignment is needed. Relatedly, === compares without type coercion and is preferred over ==.",
+      "key_points": [
+        "var: function-scoped, hoisted as undefined, redeclarable",
+        "let/const: block-scoped",
+        "Temporal dead zone for let/const",
+        "const prevents reassignment, not mutation",
+        "Prefer const, then let"
+      ],
+      "resource": "Explain the output of small hoisting and scope puzzles out loud.",
+      "source": "MDN Web Docs - let, const, var"
+    },
+    {
+      "id": "JS-004",
+      "question": "How do Promises and async/await work in JavaScript? How do you run independent async calls in parallel?",
+      "topic": "JavaScript Async",
+      "skills": ["JavaScript", "Node.js"],
+      "roles": ["frontend_developer", "full_stack_developer", "backend_developer"],
+      "difficulty": "medium",
+      "category": "technical",
+      "answer": "A Promise represents the eventual result of an asynchronous operation and is pending, fulfilled or rejected. You chain .then() for results and .catch() for errors, and combine promises with Promise.all (rejects as soon as any rejects), Promise.allSettled, Promise.race or Promise.any. async/await is syntax on top of promises: an async function always returns a promise, and await pauses that function until the promise settles, so asynchronous code reads like synchronous code; errors are handled with try/catch. Independent operations should be started together and awaited with Promise.all rather than awaited one after another.",
+      "key_points": [
+        "Promise states: pending, fulfilled, rejected",
+        ".then/.catch chaining",
+        "Promise.all / allSettled / race / any",
+        "async/await with try/catch",
+        "Use Promise.all for independent calls in parallel"
+      ],
+      "resource": "Refactor sequential awaits of three API calls into a Promise.all and compare timings.",
+      "source": "MDN Web Docs - Using promises"
+    },
+    {
+      "id": "REACT-001",
+      "question": "What is the virtual DOM in React and how does reconciliation work? Why are keys important?",
+      "topic": "React",
+      "skills": ["React", "JavaScript"],
+      "roles": ["frontend_developer", "full_stack_developer"],
+      "difficulty": "medium",
+      "category": "technical",
+      "answer": "React describes the UI as a tree of elements, often called the virtual DOM. When state or props change, React re-renders components to produce a new tree, compares it with the previous one (reconciliation, a heuristic O(n) diff based on element type and keys) and applies only the necessary changes to the real DOM, which is comparatively expensive to update. Keys let React match list items across renders; stable, unique keys preserve component state correctly, whereas array indexes as keys can cause bugs when items are inserted, removed or reordered.",
+      "key_points": [
+        "UI described as a tree of elements",
+        "Re-render produces a new tree; diff with the previous one",
+        "Only minimal changes are applied to the real DOM",
+        "Diff heuristics use element type and keys",
+        "Stable unique keys; avoid indexes for reorderable lists"
+      ],
+      "resource": "Build a reorderable list with index keys, observe the bug, then fix it with stable ids.",
+      "source": "React Documentation - Preserving and Resetting State",
+      "source_url": "https://react.dev/learn/preserving-and-resetting-state"
+    },
+    {
+      "id": "REACT-002",
+      "question": "Explain state vs props in React and how useState and useEffect work.",
+      "topic": "React",
+      "skills": ["React", "JavaScript"],
+      "roles": ["frontend_developer", "full_stack_developer"],
+      "difficulty": "medium",
+      "category": "technical",
+      "answer": "Props are read-only inputs passed from a parent component; state is data a component owns and changes over time. useState returns the current state and a setter; calling the setter schedules a re-render, and updates that depend on the previous value should use the functional form setCount(c => c + 1). useEffect runs side effects such as data fetching, subscriptions and timers after render; its dependency array controls when it re-runs ([] means once after mount) and it can return a cleanup function that runs before the next effect or on unmount. Missing dependencies cause stale values and unnecessary effects cause extra renders.",
+      "key_points": [
+        "Props are read-only inputs; state is owned and mutable via setters",
+        "Setter triggers a re-render; functional updates for previous state",
+        "useEffect for side effects after render",
+        "Dependency array controls re-runs",
+        "Cleanup function prevents leaks"
+      ],
+      "resource": "Build a component that fetches data on mount and cleans up a timer on unmount.",
+      "source": "React Documentation - Learn React",
+      "source_url": "https://react.dev/learn"
+    },
+    {
+      "id": "CSS-001",
+      "question": "Explain the CSS box model. When would you use Flexbox versus Grid?",
+      "topic": "CSS Layout",
+      "skills": ["CSS", "HTML"],
+      "roles": ["frontend_developer", "full_stack_developer"],
+      "difficulty": "easy",
+      "category": "technical",
+      "answer": "Every element is a box made of content, padding, border and margin. With the default box-sizing: content-box, width applies only to the content, while box-sizing: border-box includes padding and border in the width, which makes layouts easier to reason about. Flexbox is a one-dimensional layout system for a row or a column, ideal for aligning and distributing items such as a navigation bar or a row of buttons. CSS Grid is two-dimensional, controlling rows and columns together, and suits page-level layouts and card grids. They are often combined.",
+      "key_points": [
+        "Box model: content, padding, border, margin",
+        "content-box vs border-box sizing",
+        "Flexbox is one-dimensional (row or column)",
+        "Grid is two-dimensional (rows and columns)",
+        "Use cases for each; often combined"
+      ],
+      "resource": "Recreate a simple dashboard layout with Grid for the page and Flexbox inside each card.",
+      "source": "MDN Web Docs - CSS layout"
+    },
+    {
+      "id": "WEB-001",
+      "question": "How would you improve the loading performance of a slow web page?",
+      "topic": "Web Performance",
+      "skills": ["JavaScript", "HTML", "CSS", "React"],
+      "roles": ["frontend_developer", "full_stack_developer"],
+      "difficulty": "medium",
+      "category": "technical",
+      "answer": "Measure first with Lighthouse or the browser's performance tools, focusing on Core Web Vitals (LCP, INP, CLS). Then send less: minify and compress assets with gzip or Brotli, code-split and lazy-load JavaScript and below-the-fold images, serve modern image formats at responsive sizes, and remove unused CSS and JavaScript. Deliver faster with a CDN, HTTP caching headers and preloading critical resources. Avoid render-blocking scripts by using defer or async, reserve space for images to prevent layout shift, and break up long main-thread tasks.",
+      "key_points": [
+        "Measure first (Lighthouse, Core Web Vitals)",
+        "Reduce payload: minify, compress, code-split, lazy-load",
+        "Optimise images",
+        "CDN and caching headers",
+        "Avoid render-blocking scripts and layout shifts"
+      ],
+      "resource": "Run Lighthouse on one of your projects and fix the top two recommendations.",
+      "source": "web.dev - Core Web Vitals",
+      "source_url": "https://web.dev/articles/vitals"
+    },
+    {
+      "id": "API-001",
+      "question": "What is a RESTful API? What makes a REST API well designed?",
+      "topic": "API Design",
+      "skills": ["REST APIs"],
+      "roles": ["backend_developer", "full_stack_developer", "frontend_developer", "software_engineer"],
+      "difficulty": "medium",
+      "category": "technical",
+      "answer": "REST is an architectural style in which resources are identified by URLs and manipulated through standard HTTP methods (GET, POST, PUT/PATCH, DELETE) using representations such as JSON. Its key constraints are client-server separation, statelessness (each request carries everything needed, such as an auth token), cacheability, a uniform interface and a layered system. A well-designed REST API uses nouns for resources (/users/42/orders), correct status codes, pagination and filtering for collections, versioning such as /v1/, consistent error responses and clear documentation.",
+      "key_points": [
+        "Resources identified by URLs, manipulated with HTTP methods",
+        "Stateless requests",
+        "Cacheability and uniform interface",
+        "Noun-based URLs and correct status codes",
+        "Pagination, versioning and consistent errors"
+      ],
+      "resource": "Design the endpoints for a library system and review them against these rules.",
+      "source": "Fielding, Architectural Styles and the Design of Network-based Software Architectures (2000), Ch. 5"
+    },
+    {
+      "id": "API-002",
+      "question": "Compare session-based authentication and JWT-based authentication.",
+      "topic": "Authentication",
+      "skills": ["REST APIs", "Cybersecurity", "Node.js"],
+      "roles": ["backend_developer", "full_stack_developer"],
+      "difficulty": "medium",
+      "category": "technical",
+      "answer": "With session-based authentication the server stores session state and the client only holds a session id in a cookie; logout and revocation are easy, but scaling across several servers needs a shared session store such as Redis. A JWT is a signed token carrying claims such as user id and expiry that the server verifies with a key without a database lookup, which suits stateless APIs and microservices, but a JWT is hard to revoke before it expires, so access tokens should be short-lived and paired with refresh tokens. In both cases use HTTPS, secure cookie flags (HttpOnly, Secure, SameSite) and hash passwords with bcrypt or Argon2.",
+      "key_points": [
+        "Sessions: server-side state, session id cookie, easy revocation",
+        "Sessions need a shared store when scaling",
+        "JWT: signed, self-contained claims, stateless verification",
+        "JWT revocation is hard; use short expiry + refresh tokens",
+        "HTTPS, secure cookies, hashed passwords"
+      ],
+      "resource": "Implement login with JWT in a small Express or FastAPI app, including token expiry.",
+      "source": "IETF RFC 7519 - JSON Web Token",
+      "source_url": "https://www.rfc-editor.org/rfc/rfc7519"
+    },
+    {
+      "id": "API-003",
+      "question": "What is caching? Explain common caching strategies and the challenges involved.",
+      "topic": "Caching",
+      "skills": ["Redis", "System Design"],
+      "roles": ["backend_developer", "full_stack_developer", "software_engineer"],
+      "difficulty": "medium",
+      "category": "technical",
+      "answer": "Caching stores the results of expensive operations such as database queries, API responses or computations in a faster layer, for example in-memory Redis, the browser or a CDN, to reduce latency and load. Common patterns: cache-aside, where the application reads the cache and on a miss loads from the database and fills the cache; write-through, where writes go to the cache and the database together; and write-back, where writes go to the cache first and are flushed later. The hard parts are invalidation and staleness, handled with TTLs, explicit invalidation on writes and eviction policies such as LRU, plus protection against cache stampedes.",
+      "key_points": [
+        "Store expensive results in a faster layer",
+        "Cache-aside, write-through, write-back",
+        "TTL and invalidation on writes",
+        "Eviction policies such as LRU",
+        "Stale data and cache stampede risks"
+      ],
+      "resource": "Add cache-aside caching with a TTL to one slow endpoint and measure the speed-up.",
+      "source": "Kleppmann, Designing Data-Intensive Applications, Ch. 1 and 11"
+    },
+    {
+      "id": "SD-001",
+      "question": "How would you design a URL shortener like a link-shortening service?",
+      "topic": "System Design",
+      "skills": ["System Design", "DBMS"],
+      "roles": ["software_engineer", "backend_developer", "full_stack_developer"],
+      "difficulty": "hard",
+      "category": "technical",
+      "answer": "Start by clarifying requirements: create a short code for a long URL, redirect quickly, optionally support expiry and click analytics; reads far outnumber writes. The API is POST /shorten returning a code and GET /{code} returning an HTTP 301 or 302 redirect. Generate codes by base62-encoding a unique id from a counter or distributed id generator (no collisions) or by hashing the URL and resolving collisions. Store code-to-URL mappings in a key-value store or a SQL table indexed by code. Scale reads with a cache such as Redis in front of the database and stateless app servers behind a load balancer, shard data by code as it grows, and add rate limiting against abuse.",
+      "key_points": [
+        "Clarify functional and non-functional requirements (read-heavy)",
+        "API design: create and redirect (301/302)",
+        "Code generation: base62 of unique id or hashing with collision handling",
+        "Storage: key-value or indexed table",
+        "Scaling: cache, load balancer, sharding, rate limiting"
+      ],
+      "resource": "Practise this design out loud in 15 minutes, drawing the components and estimating storage.",
+      "source": "Kleppmann, Designing Data-Intensive Applications (scalability background)"
+    },
+    {
+      "id": "SD-002",
+      "question": "What is the difference between horizontal and vertical scaling? What does a load balancer do?",
+      "topic": "System Design",
+      "skills": ["System Design", "AWS"],
+      "roles": ["backend_developer", "software_engineer", "devops_engineer", "full_stack_developer"],
+      "difficulty": "medium",
+      "category": "technical",
+      "answer": "Vertical scaling adds more CPU, RAM or disk to one machine; it is simple and needs no code changes, but it is limited by hardware and leaves a single point of failure. Horizontal scaling adds more machines; a load balancer distributes requests among them using algorithms such as round robin, least connections or IP hash, and it performs health checks to stop sending traffic to failed servers. Horizontal scaling offers near-linear capacity and fault tolerance but requires stateless services (sessions kept in a shared store) and introduces distributed-system issues such as consistency. Databases scale with read replicas, caching and sharding.",
+      "key_points": [
+        "Vertical: bigger machine, simple, hardware limit, single point of failure",
+        "Horizontal: more machines, fault tolerant",
+        "Load balancer algorithms and health checks",
+        "Stateless services for horizontal scaling",
+        "Database scaling: replicas, caching, sharding"
+      ],
+      "resource": "Draw how a two-server deployment behind a load balancer handles one server failing.",
+      "source": "Kleppmann, Designing Data-Intensive Applications, Ch. 1"
+    },
+    {
+      "id": "SD-003",
+      "question": "Explain the CAP theorem with examples.",
+      "topic": "Distributed Systems",
+      "skills": ["System Design", "DBMS"],
+      "roles": ["backend_developer", "software_engineer", "devops_engineer"],
+      "difficulty": "hard",
+      "category": "technical",
+      "answer": "The CAP theorem states that when a network partition happens, a distributed data store must choose between consistency (every read sees the latest write) and availability (every request receives a non-error response); partition tolerance cannot be given up in real networks. CP systems refuse or delay some requests during a partition to stay consistent, as in many configurations of ZooKeeper or HBase. AP systems stay available and reconcile later with eventual consistency, as in Cassandra or Dynamo-style stores. The PACELC extension adds that even without partitions, systems trade latency against consistency.",
+      "key_points": [
+        "C, A and P definitions",
+        "Under a partition you choose C or A",
+        "Partition tolerance is required in practice",
+        "CP and AP examples",
+        "Eventual consistency; PACELC extension"
+      ],
+      "resource": "Classify three databases you know as CP or AP and justify each.",
+      "source": "Kleppmann, Designing Data-Intensive Applications, Ch. 9"
+    },
+    {
+      "id": "SEC-001",
+      "question": "What is SQL injection and how do you prevent it?",
+      "topic": "Web Security",
+      "skills": ["Cybersecurity", "SQL"],
+      "roles": ["backend_developer", "full_stack_developer", "software_engineer"],
+      "difficulty": "medium",
+      "category": "technical",
+      "answer": "SQL injection happens when untrusted input is concatenated into a SQL query, letting an attacker change the query's logic, for example entering ' OR '1'='1 in a login form to bypass authentication or appending statements that read or delete data. The primary defence is parameterised queries (prepared statements) or a safe ORM, so input is always treated as data rather than code. Additional defences are input validation, least-privilege database accounts, avoiding dynamic SQL and not exposing raw database errors to users.",
+      "key_points": [
+        "Untrusted input concatenated into SQL changes query logic",
+        "Example attack such as ' OR '1'='1",
+        "Parameterised queries / prepared statements",
+        "Least-privilege database accounts",
+        "Input validation and hiding raw errors"
+      ],
+      "resource": "Find and fix any string-concatenated SQL in your own projects using parameterised queries.",
+      "source": "OWASP - SQL Injection",
+      "source_url": "https://owasp.org/www-community/attacks/SQL_Injection"
+    },
+    {
+      "id": "SEC-002",
+      "question": "What are XSS and CSRF attacks, and how do you prevent them?",
+      "topic": "Web Security",
+      "skills": ["Cybersecurity", "JavaScript"],
+      "roles": ["frontend_developer", "full_stack_developer", "backend_developer"],
+      "difficulty": "medium",
+      "category": "technical",
+      "answer": "Cross-site scripting (XSS) injects malicious script into pages that other users view, for example through an unescaped comment field, letting attackers steal sessions or act as the user. Prevent it by encoding output for its context, sanitising any HTML you must allow, avoiding innerHTML with untrusted data and using a Content Security Policy. Cross-site request forgery (CSRF) tricks a logged-in user's browser into sending an unwanted state-changing request to a site where it is authenticated. Prevent it with anti-CSRF tokens, SameSite cookies and checking the Origin header on state-changing requests.",
+      "key_points": [
+        "XSS: injected script runs in other users' browsers",
+        "XSS defences: output encoding, sanitisation, CSP",
+        "CSRF: forged requests using the victim's session",
+        "CSRF defences: tokens, SameSite cookies, Origin checks",
+        "Difference between the two attacks"
+      ],
+      "resource": "Review the OWASP Top 10 and map each risk to one defence in your web project.",
+      "source": "OWASP - Cross Site Scripting (XSS)",
+      "source_url": "https://owasp.org/www-community/attacks/xss/"
+    },
+    {
+      "id": "SEC-003",
+      "question": "What is the difference between hashing and encryption? How should passwords be stored?",
+      "topic": "Security Fundamentals",
+      "skills": ["Cybersecurity"],
+      "roles": ["backend_developer", "full_stack_developer", "software_engineer", "devops_engineer"],
+      "difficulty": "easy",
+      "category": "technical",
+      "answer": "Encryption is reversible: data is transformed with a key and can be decrypted by anyone holding the right key, protecting confidentiality as in TLS or encrypted storage. Hashing is a one-way function that produces a fixed-size digest; it is used to verify integrity and to store passwords. Passwords should be hashed with a slow, salted algorithm designed for passwords, such as bcrypt, scrypt or Argon2, not with fast hashes like MD5 or plain SHA-256, and never encrypted or stored in plain text. A unique salt per password defeats precomputed rainbow-table attacks.",
+      "key_points": [
+        "Encryption is reversible with a key",
+        "Hashing is one-way, fixed-size digest",
+        "Passwords: slow salted hashes (bcrypt, scrypt, Argon2)",
+        "Never plain text, MD5 or reversible encryption for passwords",
+        "Salts defeat rainbow tables"
+      ],
+      "resource": "Hash and verify a password with bcrypt in Python or Node.js.",
+      "source": "OWASP - Password Storage Cheat Sheet",
+      "source_url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"
+    },
+    {
+      "id": "TEST-001",
+      "question": "What is the difference between unit, integration and end-to-end testing?",
+      "topic": "Software Testing",
+      "skills": ["Unit Testing", "PyTest", "JUnit"],
+      "roles": ["software_engineer", "backend_developer", "full_stack_developer", "frontend_developer", "devops_engineer"],
+      "difficulty": "easy",
+      "category": "technical",
+      "answer": "Unit tests check a small piece of code, such as one function or class, in isolation, with dependencies replaced by mocks or stubs; they are fast and pinpoint failures. Integration tests check that components work together, for example an API endpoint with a real database. End-to-end tests exercise the whole system from the user's perspective; they are the slowest and most brittle. The test pyramid suggests many unit tests, fewer integration tests and a small number of end-to-end tests, all run automatically in continuous integration.",
+      "key_points": [
+        "Unit tests: isolated, fast, use mocks",
+        "Integration tests: components together",
+        "End-to-end tests: full user flows, slow",
+        "Test pyramid proportions",
+        "Run automatically in CI"
+      ],
+      "resource": "Add unit tests with pytest or JUnit to one module of your project and run them in CI.",
+      "source": "Ham Vocke, The Practical Test Pyramid (martinfowler.com)",
+      "source_url": "https://martinfowler.com/articles/practical-test-pyramid.html"
+    }
+  ]
+}

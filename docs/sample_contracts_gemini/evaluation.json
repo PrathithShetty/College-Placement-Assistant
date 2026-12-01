@@ -1,0 +1,407 @@
+{
+  "session_id": "20261116-211926-8add",
+  "target_role": "Software Engineer",
+  "items": [
+    {
+      "question": {
+        "id": "q1",
+        "question": "In your 'Movie Recommendation Engine' project, you mentioned using caching. How did you implement this, and what specific challenges did you face when deciding what data to cache versus what to fetch from the database?",
+        "category": "project",
+        "topic": "Caching Strategy",
+        "difficulty": "medium",
+        "skills": [
+          "FastAPI",
+          "Python"
+        ],
+        "rationale": "Evaluates the candidate's practical experience with performance optimization in a backend service.",
+        "source_ids": [],
+        "expected_points": [
+          "Mention of specific caching tools or strategies (e.g., Redis, in-memory dicts).",
+          "Explanation of cache invalidation or TTL (Time-To-Live) logic.",
+          "Trade-off analysis between latency reduction and memory overhead.",
+          "Discussion on handling cache misses for cold-start recommendations."
+        ],
+        "origin": "llm"
+      },
+      "answer": {
+        "question_id": "q1",
+        "text": "The Movie Recommendation Engine helped users find films they would like on the MovieLens dataset. I built the content-based and collaborative-filtering models with Pandas and scikit-learn and served them through FastAPI. I chose FastAPI because it is fast and documents the API automatically, and I added caching because computing similarities on every request was slow. The challenge was cold start for new users, so I fell back to popular movies. As a result responses became much faster and precision@10 beat a popularity baseline; I learned to evaluate offline before building the API.",
+        "skipped": false,
+        "time_taken_s": 0.0,
+        "submitted_at": "2026-11-16T15:51:00+00:00"
+      },
+      "evaluation": {
+        "question_id": "q1",
+        "scores": {
+          "correctness": 4,
+          "relevance": 3,
+          "clarity": 5,
+          "technical_depth": 4
+        },
+        "overall": 3.95,
+        "percentage": 73.8,
+        "rationale": "Rule-based estimate: covered 1 and partly covered 0 of 4 expected points; 93 words.",
+        "strengths": [
+          "You covered key points such as: Discussion on handling cache misses for cold-start recommendations.",
+          "Your answer is well structured and easy to follow.",
+          "You explained your own actions clearly."
+        ],
+        "improvements": [
+          "Also cover: Mention of specific caching tools or strategies (e.g., Redis, in-memory dicts).",
+          "Also cover: Explanation of cache invalidation or TTL (Time-To-Live) logic."
+        ],
+        "missing_points": [
+          "Mention of specific caching tools or strategies (e.g., Redis, in-memory dicts).",
+          "Explanation of cache invalidation or TTL (Time-To-Live) logic.",
+          "Trade-off analysis between latency reduction and memory overhead."
+        ],
+        "model_answer_outline": "- Situation: brief context\n- Task: what you were responsible for\n- Action: what *you* did and why\n- Result: measurable outcome and what you learned",
+        "follow_up_question": "If this project had 10x more users, what would you change first and why?",
+        "topics_to_review": [],
+        "method": "heuristic",
+        "latency_ms": 10.0,
+        "warnings": [
+          "LLM evaluation failed; showing the rule-based estimate. attempt 1: Gemini API error (504): Deadline expired before operation could complete."
+        ],
+        "evaluated_at": "2026-11-16T15:51:00+00:00"
+      }
+    },
+    {
+      "question": {
+        "id": "q2",
+        "question": "Given your experience with Flask and FastAPI, can you explain what a Python decorator is and provide a practical example of how you might use one to implement authentication or logging in a REST API?",
+        "category": "technical",
+        "topic": "Python Decorators",
+        "difficulty": "medium",
+        "skills": [
+          "Python",
+          "Flask",
+          "FastAPI"
+        ],
+        "rationale": "Connects the student's web framework experience to core Python language features.",
+        "source_ids": [
+          "PY-003"
+        ],
+        "expected_points": [
+          "Definition of a decorator as a higher-order function that wraps another.",
+          "Explanation of the @decorator syntax.",
+          "Example showing a wrapper function that performs a check before calling the original function.",
+          "Mention of using functools.wraps to preserve function metadata."
+        ],
+        "origin": "llm"
+      },
+      "answer": {
+        "question_id": "q2",
+        "text": "A decorator is a callable that takes a function (or class) and returns a new callable that usually wraps the original, adding behaviour before or after it without changing its code. The @decorator syntax is shorthand for func = decorator(func). Common uses are logging, timing, caching (functools.lru_cache), access control and input validation, and frameworks use them for routing, such as @app.route in Flask or @app.get in FastAPI.",
+        "skipped": false,
+        "time_taken_s": 0.0,
+        "submitted_at": "2026-11-16T15:51:47+00:00"
+      },
+      "evaluation": {
+        "question_id": "q2",
+        "scores": {
+          "correctness": 5,
+          "relevance": 3,
+          "clarity": 5,
+          "technical_depth": 3
+        },
+        "overall": 4.1,
+        "percentage": 77.5,
+        "rationale": "The candidate provided a technically accurate definition of decorators but failed to provide the requested practical example of implementation.",
+        "strengths": [
+          "Accurate and concise definition of decorators",
+          "Correct explanation of the @ syntax",
+          "Good understanding of how frameworks utilize decorators"
+        ],
+        "improvements": [
+          "Always provide a code example when asked for a 'practical example' to demonstrate your ability to apply the concept",
+          "Include the use of 'functools.wraps' in your code examples to show you understand how to maintain function metadata"
+        ],
+        "missing_points": [
+          "Practical code example showing a wrapper function",
+          "Mention of using functools.wraps to preserve function metadata"
+        ],
+        "model_answer_outline": "- Define decorator as a higher-order function that wraps another.\n- Explain @ syntax as syntactic sugar.\n- Provide a code snippet: define a wrapper, use functools.wraps, and perform a check (e.g., auth token validation).\n- Explain that the wrapper returns the result of the original function only if the check passes.",
+        "follow_up_question": "Why is it important to use functools.wraps when writing a custom decorator?",
+        "topics_to_review": [
+          "Python Closures",
+          "functools module",
+          "Higher-order functions"
+        ],
+        "method": "llm-structured",
+        "latency_ms": 46784.0,
+        "warnings": [],
+        "evaluated_at": "2026-11-16T15:51:47+00:00"
+      }
+    },
+    {
+      "question": {
+        "id": "q3",
+        "question": "In your internship, you worked with PostgreSQL to handle 2 million sales records. If you had to choose between a relational database like PostgreSQL and a NoSQL database for a new feature, what factors would influence your decision?",
+        "category": "technical",
+        "topic": "Database Design",
+        "difficulty": "medium",
+        "skills": [
+          "DBMS",
+          "SQL",
+          "PostgreSQL"
+        ],
+        "rationale": "Tests the student's ability to apply database theory to real-world architectural choices.",
+        "source_ids": [
+          "DB-007"
+        ],
+        "expected_points": [
+          "Comparison of ACID compliance in SQL vs. horizontal scalability in NoSQL.",
+          "Importance of data structure (structured vs. unstructured/semi-structured).",
+          "Discussion on query complexity and the need for complex joins.",
+          "Consideration of consistency requirements (CAP theorem)."
+        ],
+        "origin": "llm"
+      },
+      "answer": {
+        "question_id": "q3",
+        "text": "Relational (SQL) databases store data in tables with a fixed schema, support joins and strong ACID transactions, and fit structured, related data such as orders and payments. NoSQL databases (document, key-value, wide-column and graph stores) offer flexible schemas and are often designed to scale horizontally, sometimes trading strict consistency for availability; they suit very large or semi-structured data, caching and specific access patterns. The choice depends on the shape of the data, query patterns, consistency requirements and expected scale; many systems use both.",
+        "skipped": false,
+        "time_taken_s": 0.0,
+        "submitted_at": "2026-11-16T15:51:53+00:00"
+      },
+      "evaluation": {
+        "question_id": "q3",
+        "scores": {
+          "correctness": 5,
+          "relevance": 5,
+          "clarity": 5,
+          "technical_depth": 3
+        },
+        "overall": 4.6,
+        "percentage": 90.0,
+        "rationale": "The answer is factually accurate and covers all required points, but it reads like a direct recitation of a textbook definition rather than a personalized application of the concepts to the scenario provided.",
+        "strengths": [
+          "Accurately identifies the core trade-offs between SQL and NoSQL",
+          "Correctly highlights the importance of schema, scalability, and consistency",
+          "Concise and well-structured"
+        ],
+        "improvements": [
+          "Avoid reciting definitions verbatim; instead, apply these concepts to the 2 million records mentioned in the prompt",
+          "Provide a hypothetical scenario where you would choose one over the other to demonstrate practical decision-making",
+          "Explain the 'why' behind the trade-offs, such as why ACID is critical for financial data but potentially unnecessary for social media feeds"
+        ],
+        "missing_points": [
+          "Application of the theory to the specific context of the 2 million sales records mentioned in the prompt"
+        ],
+        "model_answer_outline": "- Acknowledge the 2 million record scale (PostgreSQL handles this easily).\n- Discuss ACID vs. BASE/CAP: SQL for transactional integrity (orders/payments), NoSQL for high-write throughput or flexible schemas.\n- Mention query patterns: SQL for complex joins/reporting, NoSQL for key-value lookups.\n- Conclude that the choice depends on whether the data is highly relational or requires horizontal scaling/schema flexibility.",
+        "follow_up_question": "If you chose a NoSQL database for a feature, how would you handle the loss of ACID transactions if your business logic required them?",
+        "topics_to_review": [
+          "CAP Theorem",
+          "ACID vs BASE",
+          "Database Sharding and Partitioning"
+        ],
+        "method": "llm-structured",
+        "latency_ms": 5076.3,
+        "warnings": [],
+        "evaluated_at": "2026-11-16T15:51:53+00:00"
+      }
+    },
+    {
+      "question": {
+        "id": "q4",
+        "question": "You have experience with both Node.js and Python. From an Operating Systems perspective, how does the concept of a thread differ from a process, and how does this impact the way you design concurrent backend services?",
+        "category": "technical",
+        "topic": "Processes and Threads",
+        "difficulty": "medium",
+        "skills": [
+          "Operating Systems",
+          "Node.js",
+          "Python"
+        ],
+        "rationale": "Bridges the gap between OS fundamentals and the student's backend development experience.",
+        "source_ids": [
+          "OS-001"
+        ],
+        "expected_points": [
+          "Process has isolated memory space; threads share memory within a process.",
+          "Context switching overhead is higher for processes than for threads.",
+          "Mention of the Global Interpreter Lock (GIL) in Python as a constraint.",
+          "Explanation of how Node.js uses an event loop to handle concurrency."
+        ],
+        "origin": "llm"
+      },
+      "answer": {
+        "question_id": "q4",
+        "text": "A process is an independent program in execution with its own address space, file handles and resources; processes are isolated from each other and communicate through inter-process communication such as pipes, sockets or shared memory. A thread is a unit of execution inside a process; threads of the same process share code, heap and open files, but each has its own stack and registers. Creating and switching between threads is cheaper than between processes, but shared memory means threads need synchronisation to avoid race conditions.",
+        "skipped": false,
+        "time_taken_s": 0.0,
+        "submitted_at": "2026-11-16T15:51:58+00:00"
+      },
+      "evaluation": {
+        "question_id": "q4",
+        "scores": {
+          "correctness": 5,
+          "relevance": 3,
+          "clarity": 5,
+          "technical_depth": 2
+        },
+        "overall": 3.9,
+        "percentage": 72.5,
+        "rationale": "The candidate provided a textbook definition of processes and threads but failed to address the second half of the question regarding how these concepts impact the design of Node.js and Python backend services.",
+        "strengths": [
+          "Accurate and concise technical definitions of processes and threads",
+          "Correct identification of the trade-offs regarding memory isolation and synchronization"
+        ],
+        "improvements": [
+          "Connect your theoretical knowledge to the specific technologies mentioned in the prompt (Node.js and Python)",
+          "Explain how the Python GIL limits true parallelism in multi-threaded CPU-bound tasks",
+          "Describe how Node.js uses the event loop to achieve concurrency despite being single-threaded"
+        ],
+        "missing_points": [
+          "Mention of the Global Interpreter Lock (GIL) in Python as a constraint",
+          "Explanation of how Node.js uses an event loop to handle concurrency",
+          "Application of OS concepts to backend service design"
+        ],
+        "model_answer_outline": "- Define process (isolated memory) vs thread (shared memory).\n- Explain context switching overhead differences.\n- Discuss Python's GIL: threads are limited for CPU-bound tasks; use multiprocessing instead.\n- Discuss Node.js: single-threaded event loop handles I/O concurrency efficiently without thread management overhead.",
+        "follow_up_question": "Given the GIL in Python, how would you architect a service that needs to perform heavy image processing while still serving API requests?",
+        "topics_to_review": [
+          "Python Global Interpreter Lock (GIL)",
+          "Node.js Event Loop",
+          "Concurrency vs Parallelism"
+        ],
+        "method": "llm-structured",
+        "latency_ms": 5017.9,
+        "warnings": [],
+        "evaluated_at": "2026-11-16T15:51:58+00:00"
+      }
+    },
+    {
+      "question": {
+        "id": "q5",
+        "question": "If you were asked to design a URL shortener service, how would you handle the generation of unique short codes and ensure that the system can handle a high volume of read requests?",
+        "category": "technical",
+        "topic": "System Design",
+        "difficulty": "hard",
+        "skills": [
+          "System Design",
+          "DBMS"
+        ],
+        "rationale": "Assesses the student's ability to think about system-level architecture and scalability.",
+        "source_ids": [
+          "SD-001"
+        ],
+        "expected_points": [
+          "Use of a hashing algorithm or Base62 encoding of a unique ID.",
+          "Strategy for collision handling if using hashing.",
+          "Implementation of a caching layer (e.g., Redis) for frequent redirects.",
+          "Database indexing strategy for fast lookup by short code."
+        ],
+        "origin": "llm"
+      },
+      "answer": {
+        "question_id": "q5",
+        "text": "Start by clarifying requirements: create a short code for a long URL, redirect quickly, optionally support expiry and click analytics; reads far outnumber writes. The API is POST /shorten returning a code and GET /{code} returning an HTTP 301 or 302 redirect. Generate codes by base62-encoding a unique id from a counter or distributed id generator (no collisions) or by hashing the URL and resolving collisions.",
+        "skipped": false,
+        "time_taken_s": 0.0,
+        "submitted_at": "2026-11-16T15:52:04+00:00"
+      },
+      "evaluation": {
+        "question_id": "q5",
+        "scores": {
+          "correctness": 4,
+          "relevance": 4,
+          "clarity": 5,
+          "technical_depth": 2
+        },
+        "overall": 3.8,
+        "percentage": 70.0,
+        "rationale": "The answer correctly identifies the core mechanisms for code generation but fails to address the second half of the prompt regarding high-volume read requests and system scaling.",
+        "strengths": [
+          "Excellent grasp of API design and requirements gathering",
+          "Clear explanation of Base62 encoding and unique ID generation"
+        ],
+        "improvements": [
+          "You must address the 'high volume of read requests' part of the prompt by discussing caching strategies like Redis",
+          "Explain how you would optimize database performance, such as using indexes on the short code column",
+          "Discuss the trade-offs between using a distributed ID generator versus hashing"
+        ],
+        "missing_points": [
+          "Implementation of a caching layer (e.g., Redis) for frequent redirects",
+          "Database indexing strategy for fast lookup by short code"
+        ],
+        "model_answer_outline": "- Clarify requirements: high read-to-write ratio, low latency.\n- Use Base62 encoding of a unique ID for collision-free generation.\n- Store mappings in a SQL database with a primary key index on the short code.\n- Implement a Redis cache layer to store frequently accessed URLs to handle high read volume.\n- Use a load balancer to distribute traffic across multiple application servers.",
+        "follow_up_question": "If your database grows to billions of rows, how would you shard the data to maintain performance?",
+        "topics_to_review": [
+          "System Design Caching",
+          "Database Indexing",
+          "Scalability Patterns"
+        ],
+        "method": "llm-structured",
+        "latency_ms": 4916.0,
+        "warnings": [],
+        "evaluated_at": "2026-11-16T15:52:04+00:00"
+      }
+    },
+    {
+      "question": {
+        "id": "q6",
+        "question": "Tell me about a time when you encountered a significant technical failure or a bug in a project. How did you identify the root cause, and what steps did you take to prevent it from happening again?",
+        "category": "behavioral",
+        "topic": "Failure and Learning",
+        "difficulty": "medium",
+        "skills": [],
+        "rationale": "Assesses maturity, problem-solving approach, and the ability to learn from mistakes.",
+        "source_ids": [
+          "BEH-002"
+        ],
+        "expected_points": [
+          "Clear description of the specific technical challenge or bug.",
+          "Logical approach to debugging (e.g., logs, isolation, reproduction).",
+          "Taking personal ownership of the resolution process.",
+          "Concrete improvement (e.g., adding unit tests or better monitoring) to prevent recurrence."
+        ],
+        "origin": "llm"
+      },
+      "answer": {
+        "question_id": "q6",
+        "text": "During our third-year mini project a teammate wanted MongoDB while I preferred MySQL. I was leading the backend, so I first asked him to explain his reasons and learned he was worried about schema changes. I suggested we list our real queries and build a small prototype of both. Most queries were joins, so we agreed on MySQL with a JSON column for flexible metadata. We finished the backend a week early, and I learned that comparing options with data works better than arguing opinions.",
+        "skipped": false,
+        "time_taken_s": 0.0,
+        "submitted_at": "2026-11-16T15:52:09+00:00"
+      },
+      "evaluation": {
+        "question_id": "q6",
+        "scores": {
+          "correctness": 2,
+          "relevance": 1,
+          "clarity": 4,
+          "technical_depth": 2
+        },
+        "overall": 2.15,
+        "percentage": 28.7,
+        "rationale": "The answer describes a team disagreement rather than a technical failure or bug, failing to address the core of the prompt.",
+        "strengths": [
+          "Clear and concise communication style",
+          "Demonstrates a collaborative approach to decision-making"
+        ],
+        "improvements": [
+          "Ensure you address the specific prompt; this question asks for a technical failure or bug, not a team disagreement.",
+          "Use the STAR method (Situation, Task, Action, Result) to structure your response around a specific technical error you encountered.",
+          "Focus on the debugging process, such as how you isolated the issue and what specific preventative measures (like unit tests or monitoring) you implemented."
+        ],
+        "missing_points": [
+          "Description of a specific technical failure or bug",
+          "Logical approach to debugging (logs, isolation, reproduction)",
+          "Concrete improvement to prevent recurrence (e.g., unit tests, monitoring)"
+        ],
+        "model_answer_outline": "- Describe a specific production bug (e.g., a memory leak or race condition).\n- Explain the steps taken to isolate the root cause (e.g., log analysis, reproduction in staging).\n- Detail the fix implemented to resolve the immediate issue.\n- Describe the long-term preventative measure (e.g., adding automated regression tests or observability tools).",
+        "follow_up_question": "Can you describe a time when a piece of code you wrote failed in production and how you handled the immediate recovery?",
+        "topics_to_review": [
+          "Debugging methodologies",
+          "Root cause analysis",
+          "Behavioral interview techniques (STAR method)"
+        ],
+        "method": "llm-structured",
+        "latency_ms": 5218.9,
+        "warnings": [],
+        "evaluated_at": "2026-11-16T15:52:09+00:00"
+      }
+    }
+  ]
+}

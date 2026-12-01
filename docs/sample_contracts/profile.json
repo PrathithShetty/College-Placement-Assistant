@@ -1,0 +1,103 @@
+{
+  "name": "Aarav Sharma",
+  "headline": "Final-year Computer Science (AI & ML) student who enjoys building backend services and machine-learning applications. Looking for a software engineering role.",
+  "education": [
+    {
+      "degree": "B.Tech in Computer Science and Engineering (AI & ML)",
+      "institution": "Example Institute of Technology",
+      "year": "2022 - 2026",
+      "score": "CGPA: 8.6/10"
+    },
+    {
+      "degree": "Class XII (PCM)",
+      "institution": "Example Pre-University College",
+      "year": "2022",
+      "score": "92.4%"
+    }
+  ],
+  "skills": [
+    "Python",
+    "Java",
+    "C++",
+    "SQL",
+    "JavaScript",
+    "Flask",
+    "FastAPI",
+    "React",
+    "Pandas",
+    "NumPy",
+    "scikit-learn",
+    "PyTorch",
+    "Git",
+    "GitHub",
+    "Docker",
+    "Linux",
+    "MySQL",
+    "PostgreSQL",
+    "Data Structures",
+    "Algorithms",
+    "OOP",
+    "DBMS",
+    "Operating Systems",
+    "Computer Networks",
+    "OpenCV",
+    "REST APIs",
+    "Node.js",
+    "Unit Testing",
+    "PyTest",
+    "Machine Learning",
+    "RAG",
+    "Postman"
+  ],
+  "projects": [
+    {
+      "name": "Smart Attendance System",
+      "description": "Built a face-recognition attendance system for a class of 60 students using OpenCV and a Flask REST API. Stored attendance records in MySQL and added an admin dashboard; reduced manual roll-call time by about 10 minutes per lecture.",
+      "technologies": [
+        "Python",
+        "OpenCV",
+        "Flask",
+        "MySQL",
+        "REST APIs"
+      ]
+    },
+    {
+      "name": "Movie Recommendation Engine",
+      "description": "Implemented content-based and collaborative-filtering recommenders on the MovieLens dataset. Exposed recommendations through a FastAPI service with caching; evaluated with precision@10.",
+      "technologies": [
+        "Python",
+        "Pandas",
+        "scikit-learn",
+        "FastAPI"
+      ]
+    },
+    {
+      "name": "Campus Lost-and-Found Portal",
+      "description": "Full-stack web app where students post and claim lost items; JWT authentication and image upload. Containerised with Docker and deployed on a college server for a 2-week pilot with 300+ users.",
+      "technologies": [
+        "React",
+        "Node.js",
+        "PostgreSQL",
+        "Docker"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "role": "Software Development Intern",
+      "organization": "Example Analytics Pvt. Ltd.",
+      "duration": "May 2025 - Jul 2025",
+      "description": "Wrote Python ETL scripts that cleaned and loaded 2 million sales records into PostgreSQL. Added unit tests with PyTest and reduced pipeline failures by 30%."
+    }
+  ],
+  "certifications": [
+    "Machine Learning Specialization (online course)",
+    "Oracle Certified Associate, Java SE (practice track)"
+  ],
+  "achievements": [
+    "Finalist, college 24-hour hackathon (2024) - built a RAG chatbot for course notes.",
+    "Solved 350+ problems on competitive-programming platforms."
+  ],
+  "extraction_method": "heuristic",
+  "warnings": []
+}
